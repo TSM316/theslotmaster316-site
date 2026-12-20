@@ -1,0 +1,119 @@
+import { CalendarClock, Play, Video } from 'lucide-react'
+import { FEATURED_STREAM, LINKS } from '../config'
+import { RECENT_STREAMS } from '../data/streams'
+import { useSundayCountdown } from '../hooks/useSundayCountdown'
+
+export function WatchLive() {
+  const countdown = useSundayCountdown()
+
+  return (
+    <section id="watch" className="bg-panel py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">
+              {countdown.isLive ? 'Now Playing' : 'Next Live Stream'}
+            </p>
+            <h2 className="mt-2 font-display text-5xl text-white sm:text-6xl">Watch Live</h2>
+          </div>
+          <a
+            href={LINKS.youtubeStreams}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-gold-bright hover:text-gold"
+          >
+            <Video size={16} aria-hidden="true" />
+            Watch on YouTube
+          </a>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
+          <div className="glass-card overflow-hidden rounded-2xl">
+            <div className="aspect-video bg-black">
+              <iframe
+                className="h-full w-full"
+                src={LINKS.featuredEmbed}
+                title={FEATURED_STREAM.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+            <div className="p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+                Featured stream
+              </p>
+              <h3 className="mt-2 text-xl font-semibold text-white">{FEATURED_STREAM.title}</h3>
+              <a
+                href={LINKS.featuredStream}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold-bright"
+              >
+                <Play size={16} aria-hidden="true" />
+                Open this stream on YouTube
+              </a>
+            </div>
+          </div>
+
+          <aside id="schedule" className="glass-card rounded-2xl p-6">
+            <div className="mb-4 inline-flex items-center gap-2 text-gold">
+              <CalendarClock size={18} aria-hidden="true" />
+              <p className="text-xs font-semibold uppercase tracking-[0.22em]">When to Tune In</p>
+            </div>
+            <h3 className="font-display text-4xl text-white">Sunday Night Slots</h3>
+            <ul className="mt-6 space-y-4 text-sm leading-6 text-white/75">
+              <li className="rounded-xl border border-gold/20 bg-obsidian/50 p-4">
+                <p className="font-semibold text-gold-bright">Sundays 9:00 PM CT</p>
+                <p>Live on YouTube and X for bonus hunts, high-limit action, and handpays.</p>
+              </li>
+              <li className="rounded-xl border border-gold/20 bg-obsidian/50 p-4">
+                <p className="font-semibold text-gold-bright">Daily YouTube uploads</p>
+                <p>New slot sessions, Shorts, and casino wins land on the channel through the week.</p>
+              </li>
+              <li className="rounded-xl border border-gold/20 bg-obsidian/50 p-4">
+                <p className="font-semibold text-gold-bright">Simulcast on X</p>
+                <p>Sunday streams also go out on X at 9:00 PM CT.</p>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <div className="mt-12">
+          <div className="mb-5 flex items-end justify-between gap-4">
+            <h3 className="font-display text-4xl text-white">Recent Streams</h3>
+            <a
+              href={LINKS.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-semibold text-gold-bright"
+            >
+              View the channel
+            </a>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {RECENT_STREAMS.map((video) => (
+              <a
+                key={video.id}
+                href={`https://www.youtube.com/watch?v=${video.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-card overflow-hidden rounded-2xl transition hover:border-gold/50"
+              >
+                <img
+                  src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                  alt={video.title}
+                  className="aspect-video w-full object-cover"
+                />
+                <div className="p-4">
+                  <p className="text-xs uppercase tracking-[0.16em] text-gold">{video.published}</p>
+                  <p className="mt-2 text-sm font-medium leading-6 text-white">{video.title}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

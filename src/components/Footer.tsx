@@ -1,0 +1,62 @@
+import { LINKS } from '../config'
+
+const SOCIALS = [
+  { href: LINKS.youtube, label: 'YouTube' },
+  { href: LINKS.instagram, label: 'Instagram' },
+  { href: LINKS.x, label: 'X' },
+  { href: LINKS.shop, label: 'Merch Store' },
+  { href: LINKS.amazon, label: 'Amazon Storefront' },
+]
+
+export function Footer() {
+  return (
+    <footer className="border-t border-gold/20 bg-obsidian">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Casino Crew</p>
+        <h2 className="mt-2 font-display text-5xl text-white">Join the Action</h2>
+        <p className="mt-3 max-w-2xl text-white/70">
+          Follow the Sunday night stream, shop the new drop, and keep up with Corey across every
+          official channel.
+        </p>
+
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {SOCIALS.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-card rounded-2xl px-4 py-5 text-center font-semibold text-gold-bright transition hover:border-gold/60"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-col gap-3 border-t border-gold/15 pt-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
+          <p>More from 316</p>
+          <div className="flex flex-wrap gap-4">
+            <a
+              href={LINKS.bubbasPicks}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-gold-bright"
+            >
+              BubbasPicks316
+            </a>
+            <a
+              href={LINKS.threeGuysOneBroad}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-gold-bright"
+            >
+              3 Guys 1 Broad Podcast
+            </a>
+          </div>
+        </div>
+
+        <p className="mt-8 text-sm text-white/45">© 2026 The Slot Master 316</p>
+      </div>
+    </footer>
+  )
+}
