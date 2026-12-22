@@ -1,8 +1,11 @@
+import { useState } from 'react'
 import { CalendarClock, Play, Video } from 'lucide-react'
 import { FEATURED_STREAM, LINKS } from '../config'
 import { RECENT_STREAMS } from '../data/streams'
 
 export function WatchLive() {
+  const [playing, setPlaying] = useState(false)
+
   return (
     <section id="watch" className="bg-panel py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -27,15 +30,37 @@ export function WatchLive() {
         <div className="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
           <div className="glass-card overflow-hidden rounded-2xl">
             <div className="aspect-video bg-black">
-              <iframe
-                className="h-full w-full"
-                loading="lazy"
-                src={LINKS.featuredEmbed}
-                title={FEATURED_STREAM.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
+              {playing ? (
+                <iframe
+                  className="h-full w-full"
+                  src={`${LINKS.featuredEmbed}?autoplay=1`}
+                  title={FEATURED_STREAM.title}
+                  allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              ) : (
+                <button
+                  type="button"
+                  aria-label={`Play replay of ${FEATURED_STREAM.title}`}
+                  className="group relative grid h-full w-full cursor-pointer place-items-center focus-visible:outline-offset-[-4px]"
+                  onClick={() => setPlaying(true)}
+                >
+                  <img
+                    className="absolute inset-0 h-full w-full object-cover"
+                    src={`https://i.ytimg.com/vi/${FEATURED_STREAM.id}/hqdefault.jpg`}
+                    alt=""
+                    width={480}
+                    height={360}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="relative inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-bold text-obsidian shadow-lg group-hover:bg-gold-bright">
+                    <Play size={18} fill="currentColor" aria-hidden="true" />
+                    Play replay
+                  </span>
+                </button>
+              )}
             </div>
             <div className="p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
