@@ -61,8 +61,8 @@ function enable() {
     cookie_expires: 90 * 24 * 60 * 60,
     cookie_update: false,
     cookie_flags: 'SameSite=Lax;Secure',
-    // The site has one page. Exclude query strings, fragments and referrer paths.
-    page_location: location.origin + '/',
+    // Use the known canonical path for each public page, never search strings or fragments.
+    page_location: document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.origin + '/',
     page_referrer: document.referrer ? new URL(document.referrer).origin + '/' : '',
   })
 

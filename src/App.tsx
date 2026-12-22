@@ -7,8 +7,11 @@ import { Hero } from './components/Hero'
 import { MerchShowcase } from './components/MerchShowcase'
 import { UpcomingStrip } from './components/UpcomingStrip'
 import { WatchLive } from './components/WatchLive'
+import { Guide } from './components/Guide'
+import type { PagePath } from './pages'
 
-export default function App() {
+export default function App({ path = '/' }: { path?: PagePath }) {
+  const home = path === '/'
   // Follow incoming section links after React has mounted their targets.
   useLayoutEffect(() => {
     const id = window.location.hash.slice(1)
@@ -18,18 +21,22 @@ export default function App() {
   return (
     <div className="min-h-screen bg-obsidian text-white">
       <a
-        href="#new-drop"
+        href={home ? '#new-drop' : '#main'}
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-obsidian"
       >
-        Skip to merch
+        {home ? 'Skip to merch' : 'Skip to content'}
       </a>
-      <Header />
-      <main>
-        <Hero />
-        <UpcomingStrip />
-        <MerchShowcase />
-        <WatchLive />
-        <About />
+      <Header home={home} />
+      <main id="main">
+        {home ? (
+          <>
+            <Hero />
+            <UpcomingStrip />
+            <MerchShowcase />
+            <WatchLive />
+            <About />
+          </>
+        ) : <Guide path={path} />}
       </main>
       <Footer />
       <AnalyticsConsent />

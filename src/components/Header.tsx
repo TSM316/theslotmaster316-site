@@ -2,15 +2,16 @@ import { Menu, ShoppingBag, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { LINKS } from '../config'
 
-const NAV = [
-  { href: '#new-drop', label: 'New Drop' },
-  { href: '#watch', label: 'Watch Live' },
-  { href: '#schedule', label: 'Schedule' },
-  { href: '#about', label: 'About' },
-  { href: LINKS.catalog, label: 'Shop All' },
-]
-
-export function Header() {
+export function Header({ home = true }: { home?: boolean }) {
+  const prefix = home ? '' : '/'
+  const nav = [
+    { href: prefix + '#new-drop', label: 'Merch' },
+    { href: prefix + '#watch', label: 'Watch Live' },
+    { href: '/videos', label: 'Videos' },
+    { href: home ? '#schedule' : '/videos#schedule', label: 'Schedule' },
+    { href: '/podcast', label: 'Podcast' },
+    { href: '/about', label: 'About' },
+  ]
   const [open, setOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
 
@@ -25,12 +26,12 @@ export function Header() {
       }}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <a href="#top" onClick={() => setOpen(false)} className="font-display text-xl min-[390px]:text-2xl tracking-[0.14em] text-gold-bright sm:text-3xl">
+        <a href={home ? '#top' : '/'} onClick={() => setOpen(false)} className="font-display text-xl min-[390px]:text-2xl tracking-[0.14em] text-gold-bright sm:text-3xl">
           THE SLOT MASTER 316
         </a>
 
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
-          {NAV.map((item) => (
+          {nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -69,7 +70,7 @@ export function Header() {
       {open ? (
         <nav id="mobile-nav" className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-gold/15 px-4 py-4 lg:hidden" aria-label="Mobile">
           <div className="flex flex-col gap-3">
-            {NAV.map((item) => (
+            {nav.map((item) => (
               <a
                 key={item.href}
                 href={item.href}

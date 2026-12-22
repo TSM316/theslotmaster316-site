@@ -9,7 +9,7 @@ function pad(value: number) {
 export function CountdownTimer({ compact = false }: { compact?: boolean }) {
   const countdown = useSundayCountdown()
 
-  if (countdown.isLive) {
+  if (countdown?.isLive) {
     return (
       <a
         href={LINKS.youtubeLive}
@@ -30,14 +30,14 @@ export function CountdownTimer({ compact = false }: { compact?: boolean }) {
   }
 
   const units = [
-    { label: 'Days', value: countdown.days },
-    { label: 'Hrs', value: countdown.hours },
-    { label: 'Min', value: countdown.minutes },
-    { label: 'Sec', value: countdown.seconds },
+    { label: 'Days', value: countdown?.days },
+    { label: 'Hrs', value: countdown?.hours },
+    { label: 'Min', value: countdown?.minutes },
+    { label: 'Sec', value: countdown?.seconds },
   ]
 
   return (
-    <div className={`glass-card rounded-2xl ${compact ? 'px-4 py-4' : 'px-5 py-5'}`}>
+    <div data-countdown="" data-nosnippet="" className={`glass-card rounded-2xl ${compact ? 'px-4 py-4' : 'px-5 py-5'}`}>
       <div className="mb-3 flex items-center justify-between gap-3">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">
           Next Live Stream
@@ -50,7 +50,7 @@ export function CountdownTimer({ compact = false }: { compact?: boolean }) {
             key={unit.label}
             className="rounded-xl border border-gold/25 bg-obsidian/70 px-2 py-3 text-center"
           >
-            <p className="font-display text-3xl text-gold-bright sm:text-4xl">{pad(unit.value)}</p>
+            <p className="font-display text-3xl text-gold-bright sm:text-4xl">{unit.value === undefined ? '–' : pad(unit.value)}</p>
             <p className="mt-1 text-[11px] uppercase tracking-[0.10em] text-white/70">{unit.label}</p>
           </div>
         ))}

@@ -16,7 +16,7 @@ export function WatchLive() {
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">
               Sundays at 9 PM Central
             </p>
-            <h2 className="mt-2 font-display text-5xl text-white sm:text-6xl">Watch Live</h2>
+            <h2 className="mt-2 font-display text-5xl text-white sm:text-6xl">Sunday Night Slots Live &amp; Replays</h2>
           </div>
           <a
             href={LINKS.youtubeLive}
@@ -110,7 +110,7 @@ export function WatchLive() {
                 <p>Live on YouTube and X for bonus hunts, high-limit action, and handpays.</p>
               </li>
               <li className="rounded-xl border border-gold/20 bg-obsidian/50 p-4">
-                <p className="font-semibold text-gold-bright">Daily YouTube uploads</p>
+                <p className="font-semibold text-gold-bright">New slot videos</p>
                 <p>New slot sessions, Shorts, and casino wins land on the channel through the week.</p>
               </li>
               <li className="rounded-xl border border-gold/20 bg-obsidian/50 p-4">
@@ -126,12 +126,15 @@ export function WatchLive() {
                 </a>
               </li>
             </ul>
+            <a className="mt-5 inline-block font-semibold text-gold-bright underline underline-offset-4" href="/videos">
+              Show times, full replays and slot highlights
+            </a>
           </aside>
         </div>
 
         <div className="mt-12">
           <div className="mb-5 flex items-end justify-between gap-4">
-            <h3 className="font-display text-4xl text-white">Casino Highlights</h3>
+            <h3 className="font-display text-4xl text-white">Latest Slot Machine Videos</h3>
             <a
               href={LINKS.youtubeVideos}
               target="_blank"

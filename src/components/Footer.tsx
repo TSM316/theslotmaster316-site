@@ -36,6 +36,14 @@ export function Footer() {
           ))}
         </div>
 
+        <nav aria-label="More from The Slot Master 316" className="mt-8 flex flex-wrap gap-x-6 gap-y-4 text-sm font-semibold text-gold-bright">
+          <a href="/">Home</a>
+          <a href="/#new-drop">Official merch</a>
+          <a href="/videos">Slot videos and schedule</a>
+          <a href="/podcast">Podcast episodes</a>
+          <a href="/about">About Corey</a>
+          <a href="/contact">Contact and order help</a>
+        </nav>
         <div className="mt-10 flex flex-col gap-3 border-t border-gold/15 pt-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>More from 316</p>
           <div className="flex flex-wrap gap-4">
@@ -66,7 +74,7 @@ export function Footer() {
             </a>
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <p>© {COPYRIGHT_YEAR} The Slot Master 316</p>
+            <p suppressHydrationWarning>© {COPYRIGHT_YEAR} The Slot Master 316</p>
             <a className="text-gold-bright underline underline-offset-4" href="/privacy/">Privacy policy</a>
             <AnalyticsSettingsButton />
           </div>

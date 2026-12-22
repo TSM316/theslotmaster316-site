@@ -101,11 +101,11 @@ function ProductCard({ product }: { product: Product }) {
         </div>
         {product.colors.length > 0 ? (
           <div className="space-y-2">
-            <p aria-live="polite" aria-atomic="true" className="text-sm text-white/80">
+            <div data-preview-hint="" data-nosnippet="" aria-live="polite" aria-atomic="true" className="text-sm text-white/80">
               {selected ? (
                 <>Choose <strong className="text-gold-bright">{selected}</strong> again on Fourthwall.</>
               ) : 'Select a color to preview this tee.'}
-            </p>
+            </div>
             <ul aria-label="Available colors" className="flex flex-wrap items-center gap-2">
               {product.colors.map((color) => {
                 const active = selected === color.name
@@ -172,11 +172,12 @@ export function MerchShowcase() {
       <div id="shop" className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Official Merch</p>
-            <h2 className="mt-2 font-display text-5xl text-white sm:text-6xl">NEW DROP</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">New Drop</p>
+            <h2 className="mt-2 font-display text-5xl text-white sm:text-6xl">Official Slot Master 316 Merch</h2>
             <p className="mt-3 max-w-2xl text-white/70">
-              Preview every tee in White, Grey, Black and True Navy. Pick a color below to see the
-              shirt, then choose your color and size in our Fourthwall store.
+              Shop Casino Crew T-shirts and the Build Back Gooder sweatshirt. Every tee comes in
+              White, Grey, Black and True Navy. <span data-preview-hint="">Tap a color to preview it here. </span>
+              Choose your color and size on Fourthwall.
             </p>
           </div>
           <div role="group" aria-label="Filter merchandise" className="flex flex-wrap gap-2">

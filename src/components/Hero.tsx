@@ -14,15 +14,16 @@ export function Hero() {
             Live Sundays 9 PM CT
           </div>
           <h1 className="font-display text-6xl leading-[0.9] text-white sm:text-7xl lg:text-8xl">
-            THE SLOT MASTER
+            THE SLOT MASTER{' '}
             <span className="gold-text mt-1 block">316</span>
           </h1>
           <p className="mt-4 font-display text-3xl tracking-[0.12em] text-gold sm:text-4xl">
             {BRAND.tagline}
           </p>
           <p className="mt-5 max-w-xl text-base leading-7 text-white/75 sm:text-lg">
-            Corey brings high-energy casino sessions, bonus hunts, and handpays to the Casino Crew
-            every Sunday night. Watch live on YouTube and X, then grab the new drop.
+            Join Corey and the Casino Crew for Sunday Night Slots, live from the casino floor
+            every Sunday at 9 PM Central on YouTube and X. Catch slot machine bonus hunts,
+            high-limit sessions and the occasional handpay.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
@@ -61,13 +62,13 @@ export function Hero() {
           </div>
           <div className="relative z-10 mx-auto mt-4 w-full max-w-[372px] rounded-xl border border-gold/30 bg-obsidian/70 px-4 py-3 text-center backdrop-blur-md">
             <p className="font-display text-2xl tracking-[0.12em] text-gold-bright">COREY</p>
-            <p className="text-sm text-white/70">The Slot Master 316 from the 316</p>
+            <p className="text-sm text-white/70">The Slot Master 316 · Wichita, Kansas</p>
           </div>
         </div>
       </div>
 
       <div className="relative overflow-hidden border-y border-gold/20 bg-panel/80 py-3">
-        <div aria-hidden="true" className="marquee-track gap-10 text-sm font-semibold uppercase tracking-[0.24em] text-gold/80">
+        <div data-nosnippet="" aria-hidden="true" className="marquee-track gap-10 text-sm font-semibold uppercase tracking-[0.24em] text-gold/80">
           {Array.from({ length: 2 }).map((_, index) => (
             <div key={index} className="flex gap-10 px-5">
               <span>Sunday 9 PM CT</span>

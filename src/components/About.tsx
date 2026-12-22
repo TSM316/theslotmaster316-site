@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react'
-import { BRAND, LINKS } from '../config'
+import { LINKS } from '../config'
 
 export function About() {
   return (
@@ -23,20 +23,19 @@ export function About() {
           </h2>
           <div className="mt-6 space-y-4 text-base leading-7 text-white/75">
             <p>
-              Corey is The Slot Master 316, the {BRAND.tagline.toLowerCase()} from the 316. The
-              channel is built around live casino slot play: roaming the floor, bouncing when a
-              machine goes cold, and staying loud when a bonus finally lands.
+              Corey is the Wichita, Kansas creator behind The Slot Master 316. The 316 in the
+              name is Wichita’s area code. The “World’s Goodest Slot Player” part is up for
+              debate, especially in the live chat.
             </p>
             <p>
-              Sunday night is the main event. At 9:00 PM CT the Casino Crew shows up on YouTube and
-              X for bonus hunts, high-limit sessions, and the handpays that turn a quiet night into
-              a story. Between streams, the channel keeps the reels moving with fresh casino
-              sessions and big-win recaps.
+              On Sunday nights, the Casino Crew follows Corey from one machine to the next.
+              Sometimes the bonus lands. Sometimes the chat wants to know why he moved just
+              when things were getting good.
             </p>
             <p>
-              This is entertainment from a real casino floor, with a community that treats every
-              Sunday like a hometown broadcast. If you want the gear Corey and the crew wear on
-              stream, visit the official merch store or browse the Amazon storefront.
+              <a className="text-gold-bright underline underline-offset-4" href="/about">Meet Corey and the Casino Crew</a>
+              {' '}or hear the stories behind the streams on the{' '}
+              <a className="text-gold-bright underline underline-offset-4" href="/podcast">3 Guys 1 Broad podcast</a>.
             </p>
           </div>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import {
   analyticsConfigured, analyticsKey, applyChoice, privacyRequested, savedChoice, type Choice,
 } from '../lib/analytics'
@@ -19,8 +19,11 @@ export function AnalyticsSettingsButton() {
   )
 }
 
+const subscribeToHydration = () => () => {}
 export function AnalyticsConsent() {
-  return analyticsConfigured ? <ConsentPanel /> : null
+  // Consent, saved choices and privacy signals are specific to the visiting browser.
+  const ready = useSyncExternalStore(subscribeToHydration, () => true, () => false)
+  return analyticsConfigured && ready ? <ConsentPanel /> : null
 }
 
 function ConsentPanel() {
@@ -94,12 +97,12 @@ function ConsentPanel() {
         </>
       ) : (
         <>
-          <p className="mt-1 text-white/85">
+          <div data-nosnippet="" className="mt-1 text-white/85">
             {settings && <strong>Analytics is {choice === 'allow' ? 'on' : 'off'}. </strong>}
             With your permission, Google Analytics uses cookies to count visits and see which links,
             videos and shirt colors people choose. Change your choice anytime in the footer.{' '}
             <a href="/privacy/" className="text-gold-bright underline underline-offset-4">Privacy policy</a>
-          </p>
+          </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" className={buttonStyle} onClick={() => choose('decline')}>
               {choice === 'allow' ? 'Turn off analytics' : 'Decline'}
