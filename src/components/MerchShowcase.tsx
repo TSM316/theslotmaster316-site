@@ -20,8 +20,8 @@ function ProductCard({ product }: { product: Product }) {
     : '(min-width: 1280px) 394px, (min-width: 640px) calc(50vw - 36px), 100vw'
 
   return (
-    <article className="glass-card product-zoom overflow-hidden rounded-2xl">
-      <div className="relative aspect-square overflow-hidden bg-[#ece7dc]">
+    <article className="glass-card product-zoom flex flex-col overflow-hidden rounded-2xl">
+      <div className="relative aspect-square shrink-0 overflow-hidden bg-[#ece7dc]">
         {product.image ? (
           <img
             src={product.image}
@@ -45,24 +45,24 @@ function ProductCard({ product }: { product: Product }) {
           </span>
         ) : null}
       </div>
-      <div className="space-y-4 p-5">
+      <div className="flex flex-1 flex-col gap-4 p-5">
         <div>
           <h3 className="text-lg font-semibold text-white">{product.name}</h3>
           <p className="mt-1 font-display text-3xl text-gold-bright">{product.price}</p>
         </div>
         {product.colors.length > 0 ? (
-          <div className="flex items-center gap-2">
+          <ul aria-label="Available colors" className="flex flex-wrap items-center gap-x-3 gap-y-2">
             {product.colors.map((color) => (
-              <span key={color.name} className="flex items-center gap-1.5 text-xs text-white/65">
+              <li key={color.name} className="flex items-center gap-1.5 whitespace-nowrap text-xs text-white/80">
                 <span
-                  className="h-3.5 w-3.5 rounded-full border border-white/25"
+                  className="h-3.5 w-3.5 rounded-full border border-white/40"
                   style={{ backgroundColor: color.hex }}
-                  title={color.name}
+                  aria-hidden="true"
                 />
                 {color.name}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
         ) : (
           <p className="text-xs uppercase tracking-[0.16em] text-white/50">Official classic</p>
         )}
@@ -70,9 +70,10 @@ function ProductCard({ product }: { product: Product }) {
           href={product.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-4 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-gold-bright"
+          className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-4 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-gold-bright"
         >
-          Shop on Fourthwall<span className="sr-only"> for {product.name}</span>
+          {product.colors.length > 1 ? 'Choose color and size' : 'Shop on Fourthwall'}
+          <span className="sr-only"> for {product.name}</span>
           <ExternalLink size={15} aria-hidden="true" />
         </a>
       </div>

@@ -18,10 +18,13 @@ export type Product = {
   badge?: string
 }
 
-const BLACK = { name: 'Black', hex: '#1A1A1A' }
-const PEPPER = { name: 'Pepper', hex: '#5C5C5C' }
-const MOSS = { name: 'Moss', hex: '#3E5340' }
-const NAVY = { name: 'Navy', hex: '#1C2B4A' }
+const WHITE = { name: 'White', hex: '#FFFFFF' }
+const GREY = { name: 'Grey', hex: '#92928F' }
+const BLACK = { name: 'Black', hex: '#0F0E0F' }
+const PEPPER = { name: 'Pepper', hex: '#564E4B' }
+const MOSS = { name: 'Moss', hex: '#6B7250' }
+const NAVY = { name: 'True Navy', hex: '#1E2B44' }
+const TEE_COLORS = [WHITE, GREY, BLACK, NAVY]
 
 export const PRODUCTS: Product[] = [
   {
@@ -78,7 +81,7 @@ export const PRODUCTS: Product[] = [
     id: 'casino-crew',
     name: 'The Slot Master 316 Casino Crew T-Shirt',
     price: '$28.00',
-    colors: [BLACK, PEPPER],
+    colors: [...TEE_COLORS, PEPPER],
     image: '/images/casino-crew-t-shirt.webp',
     href: `${SHOP_BASE_URL}/products/the-slot-master-316-casino-crew-t-shirt`,
     category: 'new-drop',
