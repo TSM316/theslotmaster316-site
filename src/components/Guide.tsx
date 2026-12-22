@@ -23,6 +23,15 @@ function Intro({ lead, accent, text }: { lead: string; accent: string; text: str
   )
 }
 
+function SupportLinks() {
+  return (
+    <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      <SiteLink className={more} href={LINKS.twitchSubscribe}>Subscribe on Twitch</SiteLink>
+      <SiteLink className={more} href={LINKS.youtubeJoin}>Become a YouTube member</SiteLink>
+    </div>
+  )
+}
+
 function Videos() {
   const times = [['Pacific', '7 PM'], ['Mountain', '8 PM'], ['Central', '9 PM'], ['Eastern', '10 PM']]
   return (
@@ -30,12 +39,13 @@ function Videos() {
       <div id="schedule" className="grid items-center gap-10 lg:grid-cols-[1fr_0.85fr]">
         <div>
           <Intro lead="Sunday Night" accent="Slots"
-            text="Corey takes the Casino Crew onto the casino floor every Sunday at 9 PM Central. Open the live stream for the full session, from the first spin to the last machine." />
+            text="Watch free every Sunday at 9 PM Central. Join Corey and the Casino Crew in chat from the first spin to the last machine." />
           <div className="mt-6 flex flex-wrap gap-3">
             <SiteLink className={primary} href={LINKS.youtubeLive}><Play size={16} fill="currentColor" aria-hidden="true" />Watch live on YouTube</SiteLink>
             <SiteLink className={secondary} href={LINKS.twitch}>Watch on Twitch</SiteLink>
             <SiteLink className={secondary} href={LINKS.x}>Watch on X</SiteLink>
           </div>
+          <SupportLinks />
         </div>
         <section className="glass-card rounded-2xl p-6 sm:p-8">
           <h2 className="font-display text-3xl">Sunday start times</h2>
@@ -149,7 +159,12 @@ function Profile() {
           </section>
           <section>
             <h2 className="mb-2 font-display text-3xl text-white">Where can I watch Corey?</h2>
-            <p>Join <SiteLink className="text-gold-bright underline" href="/videos">Sunday Night Slots</SiteLink> at 9 PM Central on YouTube, <SiteLink className="text-gold-bright underline" href={LINKS.twitch}>Twitch</SiteLink> or X. To hear what happened after the cameras stopped rolling, start with the Vegas episode of <SiteLink className="text-gold-bright underline" href="/podcast">3 Guys 1 Broad</SiteLink>.</p>
+            <p>Join <SiteLink className="text-gold-bright underline" href="/videos">Sunday Night Slots</SiteLink> at 9 PM Central on <SiteLink className="text-gold-bright underline" href={LINKS.twitch}>Twitch</SiteLink>, <SiteLink className="text-gold-bright underline" href={LINKS.youtubeLive}>YouTube</SiteLink> or <SiteLink className="text-gold-bright underline" href={LINKS.x}>X</SiteLink>. To hear what happened after the cameras stopped rolling, start with the Vegas episode of <SiteLink className="text-gold-bright underline" href="/podcast">3 Guys 1 Broad</SiteLink>.</p>
+          </section>
+          <section>
+            <h2 className="mb-2 font-display text-3xl text-white">How can I support the show?</h2>
+            <p>Follow free on Twitch and turn on notifications for Sunday nights. Twitch subscribers get ad-free viewing and custom emotes. On YouTube, 316 Crew members get early access to new videos.</p>
+            <SupportLinks />
           </section>
           <SiteLink className={more} href="/contact">Get in touch with The Slot Master 316</SiteLink>
         </div>

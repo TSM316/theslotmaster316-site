@@ -12,19 +12,18 @@ export function CountdownTimer({ compact = false }: { compact?: boolean }) {
 
   if (countdown?.isLive) {
     return (
-      <SiteLink
-        href={LINKS.youtubeLive}
-        className="glass-card flex items-center justify-between gap-4 rounded-2xl px-5 py-4"
-      >
+      <div className="glass-card flex flex-wrap items-center justify-between gap-3 rounded-2xl px-5 py-4">
         <div className="flex items-center gap-3">
-          <span className="live-pulse inline-flex h-3 w-3 rounded-full bg-crimson" />
-          <div>
-            <p className="font-display text-3xl tracking-[0.16em] text-gold-bright">Sunday Night Slots</p>
-            <p className="text-sm text-white/70">Check the live stream on YouTube</p>
-          </div>
+          <Radio className="text-gold" size={22} aria-hidden="true" />
+          <p className="font-display text-3xl text-gold-bright">Sunday Night Slots</p>
         </div>
-        <Radio className="text-gold" size={22} aria-hidden="true" />
-      </SiteLink>
+        <p className="text-sm leading-6 text-white/80">
+          Check the stream on{' '}
+          <SiteLink href={LINKS.twitch} className="font-semibold text-gold-bright underline underline-offset-4">Twitch</SiteLink>
+          {' or '}
+          <SiteLink href={LINKS.youtubeLive} className="font-semibold text-gold-bright underline underline-offset-4">YouTube</SiteLink>
+        </p>
+      </div>
     )
   }
 

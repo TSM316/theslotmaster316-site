@@ -19,6 +19,7 @@ const UPLOADS_PLAYLIST = 'UUSjQxRROT9kJIzTXDzDMnHw'
 
 export const LINKS = {
   youtube: YOUTUBE_CHANNEL,
+  youtubeJoin: `${YOUTUBE_CHANNEL}/join`,
   youtubeLive: `${YOUTUBE_CHANNEL}/live`,
   youtubeStreams: `${YOUTUBE_CHANNEL}/streams`,
   youtubeVideos: `${YOUTUBE_CHANNEL}/videos`,
@@ -27,6 +28,7 @@ export const LINKS = {
   featuredStream: `https://www.youtube.com/watch?v=${FEATURED_STREAM.id}`,
   featuredEmbed: `https://www.youtube-nocookie.com/embed/${FEATURED_STREAM.id}`,
   twitch: 'https://www.twitch.tv/theslotmaster316',
+  twitchSubscribe: 'https://www.twitch.tv/subs/theslotmaster316',
   instagram: 'https://www.instagram.com/theslotmaster316/',
   x: 'https://x.com/SlotMaster316',
   amazon: 'https://www.amazon.com/shop/theslotmaster316',

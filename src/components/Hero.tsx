@@ -23,25 +23,38 @@ export function Hero() {
           </p>
           <p className="mt-5 max-w-xl text-base leading-7 text-white/75 sm:text-lg">
             Join Corey and the Casino Crew for Sunday Night Slots, live from the casino floor
-            every Sunday at 9 PM Central on YouTube, Twitch or X. Catch slot machine bonus hunts,
-            high-limit sessions and the occasional handpay.
+            every Sunday at 9 PM Central. Catch the bonus rounds and tell Corey in chat when
+            he’s walking away from the wrong machine.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <SiteLink
-              href="#new-drop"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-obsidian transition hover:bg-gold-bright"
+              href={LINKS.twitch}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#6441a5] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#754bcc]"
             >
-              <ShoppingBag size={18} aria-hidden="true" />
-              Shop the New Drop
+              <Play size={16} fill="currentColor" aria-hidden="true" />
+              Watch on Twitch
             </SiteLink>
             <SiteLink
               href={LINKS.youtubeLive}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-gold/40 px-6 py-3 text-sm font-semibold text-gold-bright transition hover:border-gold hover:bg-gold/10"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-gold/50 px-5 py-3 text-sm font-semibold text-gold-bright transition hover:border-gold hover:bg-gold/10"
             >
-              <Play size={18} aria-hidden="true" />
-              Watch Live on YouTube
+              <Play size={16} aria-hidden="true" />
+              Watch on YouTube
+            </SiteLink>
+            <SiteLink
+              href="#new-drop"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-obsidian transition hover:bg-gold-bright"
+            >
+              <ShoppingBag size={17} aria-hidden="true" />
+              Shop Merch
             </SiteLink>
           </div>
+          <p className="mt-4 text-sm leading-6 text-white/75">
+            Follow free on Twitch for live alerts.{' '}
+            <SiteLink href="#crew" className="font-semibold text-gold-bright underline underline-offset-4 hover:text-white">
+              See subscriber and member perks
+            </SiteLink>
+          </p>
           <div className="mt-8 max-w-xl">
             <CountdownTimer />
           </div>

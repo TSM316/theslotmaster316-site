@@ -19,13 +19,16 @@ export function WatchLive() {
             </p>
             <h2 className="mt-2 font-display text-5xl text-white sm:text-6xl">Sunday Night Slots Live &amp; Replays</h2>
           </div>
-          <SiteLink
-            href={LINKS.youtubeLive}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-gold-bright hover:text-gold"
-          >
-            <Video size={16} aria-hidden="true" />
-            Watch live on YouTube
-          </SiteLink>
+          <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-gold-bright">
+            <SiteLink href={LINKS.twitch} className="inline-flex min-h-11 items-center gap-2 hover:text-white">
+              <Video size={16} aria-hidden="true" />
+              Watch on Twitch
+            </SiteLink>
+            <SiteLink href={LINKS.youtubeLive} className="inline-flex min-h-11 items-center gap-2 hover:text-white">
+              <Play size={16} aria-hidden="true" />
+              Watch on YouTube
+            </SiteLink>
+          </div>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
@@ -104,7 +107,7 @@ export function WatchLive() {
             <ul className="mt-6 space-y-4 text-sm leading-6 text-white/75">
               <li className="rounded-xl border border-gold/20 bg-obsidian/50 p-4">
                 <p className="font-semibold text-gold-bright">Sundays 9:00 PM CT</p>
-                <p>Watch live on YouTube, <SiteLink className="text-gold-bright underline underline-offset-4" href={LINKS.twitch}>Twitch</SiteLink> or X.</p>
+                <p>Watch free on <SiteLink className="text-gold-bright underline" href={LINKS.twitch}>Twitch</SiteLink>, <SiteLink className="text-gold-bright underline" href={LINKS.youtubeLive}>YouTube</SiteLink> or <SiteLink className="text-gold-bright underline" href={LINKS.x}>X</SiteLink>.</p>
               </li>
               <li className="rounded-xl border border-gold/20 bg-obsidian/50 p-4">
                 <p className="font-semibold text-gold-bright">New slot videos</p>

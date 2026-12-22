@@ -144,6 +144,10 @@ function track(event: MouseEvent) {
   if (href === LINKS.catalog || href === LINKS.shop.replace(/\/?$/, '/')) {
     return send('shop_click', { destination: href === LINKS.catalog ? 'catalog' : 'store' })
   }
+  if (href === LINKS.twitch) return send('stream_click', { destination: 'twitch' })
+  if (href === LINKS.twitchSubscribe || href === LINKS.youtubeJoin) {
+    return send('membership_click', { destination: href === LINKS.twitchSubscribe ? 'twitch' : 'youtube' })
+  }
   if (href === LINKS.youtubeLive || href === LINKS.youtubeStreams) {
     return send('stream_click', { destination: href === LINKS.youtubeLive ? 'live' : 'streams' })
   }
