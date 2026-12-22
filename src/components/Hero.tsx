@@ -33,7 +33,7 @@ export function Hero() {
               Shop the New Drop
             </a>
             <a
-              href={LINKS.youtubeStreams}
+              href={LINKS.youtubeLive}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-gold/40 px-6 py-3 text-sm font-semibold text-gold-bright transition hover:border-gold hover:bg-gold/10"

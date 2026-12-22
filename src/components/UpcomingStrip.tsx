@@ -37,7 +37,7 @@ export function UpcomingStrip() {
               className="inline-flex items-center gap-2 text-sm font-semibold text-gold-bright"
             >
               <Video size={16} aria-hidden="true" />
-              Live streams
+              Stream archive
             </a>
             <a
               href={LINKS.x}

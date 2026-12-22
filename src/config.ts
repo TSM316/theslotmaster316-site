@@ -9,11 +9,22 @@ export const BRAND = {
   subscribersLabel: '46K',
 } as const
 
+export const FEATURED_STREAM = {
+  id: 'qXC_8PIus04',
+  title: 'LIVE Slot Machine Bonus Hunt: Can We Hit a MAJOR Tonight? Sunday Night Slots',
+} as const
+
+const YOUTUBE_CHANNEL = 'https://www.youtube.com/@theslotmaster316'
+const UPLOADS_PLAYLIST = 'UUSjQxRROT9kJIzTXDzDMnHw'
+
 export const LINKS = {
-  youtube: 'https://www.youtube.com/@theslotmaster316',
-  youtubeStreams: 'https://www.youtube.com/@theslotmaster316/streams',
-  featuredStream: 'https://www.youtube.com/watch?v=qXC_8PIus04',
-  featuredEmbed: 'https://www.youtube-nocookie.com/embed/qXC_8PIus04',
+  youtube: YOUTUBE_CHANNEL,
+  youtubeLive: `${YOUTUBE_CHANNEL}/live`,
+  youtubeStreams: `${YOUTUBE_CHANNEL}/streams`,
+  youtubeVideos: `${YOUTUBE_CHANNEL}/videos`,
+  uploadsEmbed: `https://www.youtube-nocookie.com/embed/videoseries?list=${UPLOADS_PLAYLIST}`,
+  featuredStream: `https://www.youtube.com/watch?v=${FEATURED_STREAM.id}`,
+  featuredEmbed: `https://www.youtube-nocookie.com/embed/${FEATURED_STREAM.id}`,
   instagram: 'https://www.instagram.com/theslotmaster316/',
   x: 'https://x.com/SlotMaster316',
   amazon: 'https://www.amazon.com/shop/theslotmaster316',
@@ -23,11 +34,6 @@ export const LINKS = {
   returns: `${SHOP_BASE_URL}/pages/returns-faq`,
   bubbasPicks: 'https://www.youtube.com/@BubbasPicks316',
   threeGuysOneBroad: 'https://www.youtube.com/@3Guys1Broad',
-} as const
-
-export const FEATURED_STREAM = {
-  id: 'qXC_8PIus04',
-  title: 'LIVE Slot Machine Bonus Hunt: Can We Hit a MAJOR Tonight? Sunday Night Slots',
 } as const
 
 export const SCHEDULE = {

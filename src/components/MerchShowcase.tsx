@@ -1,7 +1,8 @@
-import { ExternalLink } from 'lucide-react'
+import { Check, ExternalLink, LoaderCircle } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { LINKS } from '../config'
 import { PRODUCTS, type Product, type ProductCategory } from '../data/products'
+import { SHIRT_PHOTOS } from '../data/shirtPhotos'
 
 type FilterId = 'all' | 'new-drop' | 'classic'
 
@@ -11,7 +12,49 @@ const FILTERS: { id: FilterId; label: string }[] = [
   { id: 'classic', label: 'Classics' },
 ]
 
+function ShirtPreview({ product, color }: { product: Product; color: string }) {
+  const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading')
+  const src = SHIRT_PHOTOS[product.id]?.[color]
+
+  if (!src || state === 'error') {
+    return (
+      <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center text-sm text-obsidian">
+        <p role="status">The {color} preview is unavailable. You can still view it on Fourthwall.</p>
+        {src && (
+          <button
+            type="button"
+            className="min-h-11 rounded-full bg-obsidian px-5 font-semibold text-white"
+            onClick={() => setState('loading')}
+          >
+            Retry preview
+          </button>
+        )}
+      </div>
+    )
+  }
+
+  return (
+    <>
+      {state === 'loading' && (
+        <div role="status" className="absolute inset-0 flex items-center justify-center gap-2 text-sm text-obsidian">
+          <LoaderCircle size={18} className="motion-safe:animate-spin" aria-hidden="true" />
+          Loading {color}…
+        </div>
+      )}
+      <img
+        src={src}
+        alt={`${product.name} in ${color}`}
+        decoding="async"
+        className={`h-full w-full object-contain motion-safe:transition-opacity ${state === 'ready' ? 'opacity-100' : 'opacity-0'}`}
+        onLoad={() => setState('ready')}
+        onError={() => setState('error')}
+      />
+    </>
+  )
+}
+
 function ProductCard({ product }: { product: Product }) {
+  const [selected, setSelected] = useState<string | null>(null)
   const classic = product.category === 'classic'
   const width = classic ? 1200 : 1024
   const base = product.image?.replace(/\.webp$/, '')
@@ -20,9 +63,15 @@ function ProductCard({ product }: { product: Product }) {
     : '(min-width: 1280px) 394px, (min-width: 640px) calc(50vw - 36px), 100vw'
 
   return (
-    <article className="glass-card product-zoom flex flex-col overflow-hidden rounded-2xl">
+    <article
+      data-product={product.id}
+      aria-labelledby={`product-${product.id}`}
+      className={`glass-card flex flex-col overflow-hidden rounded-2xl ${selected ? '' : 'product-zoom'}`}
+    >
       <div className="relative aspect-square shrink-0 overflow-hidden bg-[#ece7dc]">
-        {product.image ? (
+        {selected ? (
+          <ShirtPreview key={selected} product={product} color={selected} />
+        ) : product.image ? (
           <img
             src={product.image}
             srcSet={`${base}-400.webp 400w, ${base}-800.webp 800w, ${product.image} ${width}w`}
@@ -47,22 +96,48 @@ function ProductCard({ product }: { product: Product }) {
       </div>
       <div className="flex flex-1 flex-col gap-4 p-5">
         <div>
-          <h3 className="text-lg font-semibold text-white">{product.name}</h3>
+          <h3 id={`product-${product.id}`} className="text-lg font-semibold text-white">{product.name}</h3>
           <p className="mt-1 font-display text-3xl text-gold-bright">{product.price}</p>
         </div>
         {product.colors.length > 0 ? (
-          <ul aria-label="Available colors" className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            {product.colors.map((color) => (
-              <li key={color.name} className="flex items-center gap-1.5 whitespace-nowrap text-xs text-white/80">
-                <span
-                  className="h-3.5 w-3.5 rounded-full border border-white/40"
-                  style={{ backgroundColor: color.hex }}
-                  aria-hidden="true"
-                />
-                {color.name}
-              </li>
-            ))}
-          </ul>
+          <div className="space-y-2">
+            <p aria-live="polite" aria-atomic="true" className="text-sm text-white/80">
+              {selected ? (
+                <>Choose <strong className="text-gold-bright">{selected}</strong> again on Fourthwall.</>
+              ) : 'Select a color to preview this tee.'}
+            </p>
+            <ul aria-label="Available colors" className="flex flex-wrap items-center gap-2">
+              {product.colors.map((color) => {
+                const active = selected === color.name
+                return (
+                  <li key={color.name} className="whitespace-nowrap">
+                    <button
+                      type="button"
+                      data-shirt-color={color.name}
+                      aria-pressed={active}
+                      onClick={() => setSelected(active ? null : color.name)}
+                      className={`flex min-h-11 items-center gap-1.5 rounded-full border px-2 text-xs font-medium transition-colors ${
+                        active
+                          ? 'border-gold bg-gold/15 text-gold-bright'
+                          : 'border-white/25 text-white hover:border-gold/70 hover:bg-white/5'
+                      }`}
+                    >
+                      <span
+                        className="grid h-5 w-5 place-items-center rounded-full border border-white/40"
+                        style={{ backgroundColor: color.hex }}
+                        aria-hidden="true"
+                      >
+                        {active && (
+                          <Check size={14} strokeWidth={3} className={color.name === 'White' || color.name === 'Grey' ? 'text-obsidian' : 'text-white'} />
+                        )}
+                      </span>
+                      {color.name}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
         ) : (
           <p className="text-xs uppercase tracking-[0.16em] text-white/50">Official classic</p>
         )}
@@ -100,8 +175,8 @@ export function MerchShowcase() {
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Official Merch</p>
             <h2 className="mt-2 font-display text-5xl text-white sm:text-6xl">NEW DROP</h2>
             <p className="mt-3 max-w-2xl text-white/70">
-              Six new Casino Crew tees, printed on demand and ready for Sunday night. Filter the
-              drop, then shop the official Fourthwall store.
+              Preview every tee in White, Grey, Black and True Navy. Pick a color below to see the
+              shirt, then choose your color and size in our Fourthwall store.
             </p>
           </div>
           <div role="group" aria-label="Filter merchandise" className="flex flex-wrap gap-2">

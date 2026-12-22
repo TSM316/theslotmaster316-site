@@ -26,5 +26,7 @@ npm run build
 
 - Run `npm ci`, `npm run lint` and `npm run build` before publishing. The static host serves `dist`.
 - When replacing a shirt image, update the full-size WebP and both variants (`-400.webp` and `-800.webp`) in `public/images`. The portrait uses a single WebP. Keep the original PNGs for shared URLs and link previews.
-- Update the featured replay in `src/config.ts` and the four hand-picked highlights in `src/data/streams.ts`. YouTube supplies the current stream list. The countdown uses Central time and does not query broadcast status.
+- The latest uploads player uses the channel's automatic YouTube uploads playlist. Live links go to the channel's `/live` page. The countdown uses Central time and does not query broadcast status. Manage the separate featured replay in `src/config.ts` and highlights in `src/data/streams.ts`.
+- When changing shirt options, check the current catalog first. Match the fabric names in `src/data/products.ts` to the front photos in `src/data/shirtPhotos.ts` and `public/images/tees/`. Customers choose the color again at Fourthwall.
+- Set the public GA4 measurement ID as `VITE_GA_MEASUREMENT_ID` at build time. Without it, analytics and the consent prompt stay off. With it, an explicit opt-in enables page views, `shop_click`, `stream_click`, `replay_click` and `shirt_color_select`. No checkout or order data comes from these events. The privacy page is at `/privacy/`.
 - Legacy pages in `public` use instant HTML redirects. If moving them to Render HTTP 301 rules, remove the corresponding static pages in the same release because existing files take priority. Check both direct and trailing-slash visits. Keep the custom 404 for other unknown URLs.

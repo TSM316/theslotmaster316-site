@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { CalendarClock, Play, Video } from 'lucide-react'
+import { CalendarClock, ExternalLink, ListVideo, Play, Video } from 'lucide-react'
 import { FEATURED_STREAM, LINKS } from '../config'
 import { RECENT_STREAMS } from '../data/streams'
 
 export function WatchLive() {
-  const [playing, setPlaying] = useState(false)
+  const [playing, setPlaying] = useState<'uploads' | 'replay' | null>(null)
+  const uploads = playing === 'uploads'
+  const title = uploads ? 'Latest videos from The Slot Master 316' : FEATURED_STREAM.title
 
   return (
     <section id="watch" className="bg-panel py-16 sm:py-20">
@@ -17,7 +19,7 @@ export function WatchLive() {
             <h2 className="mt-2 font-display text-5xl text-white sm:text-6xl">Watch Live</h2>
           </div>
           <a
-            href={LINKS.youtubeStreams}
+            href={LINKS.youtubeLive}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm font-semibold text-gold-bright hover:text-gold"
@@ -29,12 +31,13 @@ export function WatchLive() {
 
         <div className="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
           <div className="glass-card overflow-hidden rounded-2xl">
-            <div className="aspect-video bg-black">
+            <div id="youtube-player" className="aspect-video min-h-[200px] bg-black">
               {playing ? (
                 <iframe
+                  key={playing}
                   className="h-full w-full"
-                  src={`${LINKS.featuredEmbed}?autoplay=1`}
-                  title={FEATURED_STREAM.title}
+                  src={uploads ? `${LINKS.uploadsEmbed}&autoplay=1` : `${LINKS.featuredEmbed}?autoplay=1`}
+                  title={title}
                   allow="autoplay; encrypted-media; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
@@ -42,9 +45,11 @@ export function WatchLive() {
               ) : (
                 <button
                   type="button"
+                  data-replay="true"
+                  data-video-id={FEATURED_STREAM.id}
                   aria-label={`Play replay of ${FEATURED_STREAM.title}`}
                   className="group relative grid h-full w-full cursor-pointer place-items-center focus-visible:outline-offset-[-4px]"
-                  onClick={() => setPlaying(true)}
+                  onClick={() => setPlaying('replay')}
                 >
                   <img
                     className="absolute inset-0 h-full w-full object-cover"
@@ -64,18 +69,32 @@ export function WatchLive() {
             </div>
             <div className="p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
-                Featured replay
+                {uploads ? 'Channel uploads' : 'Featured replay'}
               </p>
-              <h3 className="mt-2 text-xl font-semibold text-white">{FEATURED_STREAM.title}</h3>
-              <a
-                href={LINKS.featuredStream}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold-bright"
-              >
-                <Play size={16} aria-hidden="true" />
-                Open this replay on YouTube
-              </a>
+              <h3 aria-live="polite" className="mt-2 text-xl font-semibold text-white">{title}</h3>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <button
+                  type="button"
+                  aria-controls="youtube-player"
+                  data-analytics={uploads ? undefined : 'video'}
+                  data-replay={uploads ? 'true' : undefined}
+                  data-video-id={uploads ? FEATURED_STREAM.id : undefined}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gold px-4 py-3 text-sm font-semibold text-obsidian hover:bg-gold-bright"
+                  onClick={() => setPlaying(uploads ? 'replay' : 'uploads')}
+                >
+                  <ListVideo size={18} aria-hidden="true" />
+                  {uploads ? 'Play featured replay' : 'Play latest uploads'}
+                </button>
+                <a
+                  href={uploads ? LINKS.youtubeVideos : LINKS.featuredStream}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-gold-bright"
+                >
+                  <ExternalLink size={16} aria-hidden="true" />
+                  {uploads ? 'Browse videos on YouTube' : 'Open this replay on YouTube'}
+                </a>
+              </div>
             </div>
           </div>
 
@@ -95,8 +114,16 @@ export function WatchLive() {
                 <p>New slot sessions, Shorts, and casino wins land on the channel through the week.</p>
               </li>
               <li className="rounded-xl border border-gold/20 bg-obsidian/50 p-4">
-                <p className="font-semibold text-gold-bright">Simulcast on X</p>
-                <p>Sunday streams also go out on X at 9:00 PM CT.</p>
+                <p className="font-semibold text-gold-bright">Missed a show?</p>
+                <a
+                  href={LINKS.youtubeStreams}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 underline underline-offset-4 hover:text-white"
+                >
+                  Browse past streams on YouTube
+                  <ExternalLink size={15} aria-hidden="true" />
+                </a>
               </li>
             </ul>
           </aside>
@@ -106,7 +133,7 @@ export function WatchLive() {
           <div className="mb-5 flex items-end justify-between gap-4">
             <h3 className="font-display text-4xl text-white">Casino Highlights</h3>
             <a
-              href={LINKS.youtube}
+              href={LINKS.youtubeVideos}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-semibold text-gold-bright"

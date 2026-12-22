@@ -1,4 +1,5 @@
 import { LINKS } from '../config'
+import { AnalyticsSettingsButton } from './AnalyticsConsent'
 
 const COPYRIGHT_YEAR = new Date().getFullYear()
 
@@ -12,7 +13,7 @@ const SOCIALS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-gold/20 bg-obsidian">
+    <footer id="footer" className="border-t border-gold/20 bg-obsidian">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Casino Crew</p>
         <h2 className="mt-2 font-display text-5xl text-white">Join the Action</h2>
@@ -64,7 +65,11 @@ export function Footer() {
               Get confidential support
             </a>
           </p>
-          <p className="mt-3">© {COPYRIGHT_YEAR} The Slot Master 316</p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <p>© {COPYRIGHT_YEAR} The Slot Master 316</p>
+            <a className="text-gold-bright underline underline-offset-4" href="/privacy/">Privacy policy</a>
+            <AnalyticsSettingsButton />
+          </div>
         </div>
       </div>
     </footer>

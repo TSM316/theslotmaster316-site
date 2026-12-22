@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { About } from './components/About'
+import { AnalyticsConsent } from './components/AnalyticsConsent'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
@@ -31,6 +32,7 @@ export default function App() {
         <About />
       </main>
       <Footer />
+      <AnalyticsConsent />
     </div>
   )
 }

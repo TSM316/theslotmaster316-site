@@ -12,7 +12,9 @@ export function CountdownTimer({ compact = false }: { compact?: boolean }) {
   if (countdown.isLive) {
     return (
       <a
-        href={LINKS.youtubeStreams}
+        href={LINKS.youtubeLive}
+        target="_blank"
+        rel="noopener noreferrer"
         className="glass-card flex items-center justify-between gap-4 rounded-2xl px-5 py-4"
       >
         <div className="flex items-center gap-3">
