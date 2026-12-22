@@ -40,6 +40,7 @@ export function Footer() {
           <a href="/">Home</a>
           <a href="/#new-drop">Official merch</a>
           <a href="/videos">Slot videos and schedule</a>
+          <a href="/#news">Jackpots and gambling news</a>
           <a href="/podcast">Podcast episodes</a>
           <a href="/about">About Corey</a>
           <a href="/contact">Contact and order help</a>

@@ -2,12 +2,13 @@ import { Menu, ShoppingBag, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { LINKS } from '../config'
 
-export function Header({ home = true }: { home?: boolean }) {
+export function Header({ home, hasNews }: { home: boolean; hasNews: boolean }) {
   const prefix = home ? '' : '/'
   const nav = [
     { href: prefix + '#new-drop', label: 'Merch' },
     { href: prefix + '#watch', label: 'Watch Live' },
     { href: '/videos', label: 'Videos' },
+    { href: hasNews ? '#news' : '/#news', label: 'News' },
     { href: home ? '#schedule' : '/videos#schedule', label: 'Schedule' },
     { href: '/podcast', label: 'Podcast' },
     { href: '/about', label: 'About' },
@@ -30,7 +31,7 @@ export function Header({ home = true }: { home?: boolean }) {
           THE SLOT MASTER 316
         </a>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-6" aria-label="Primary">
           {nav.map((item) => (
             <a
               key={item.href}

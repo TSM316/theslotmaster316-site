@@ -1,6 +1,7 @@
 import { renderToStaticMarkup, renderToString } from 'react-dom/server'
 import App from './App'
 import { BRAND, LINKS } from './config'
+import { newsLists } from './data/newsWire'
 import { PRODUCTS } from './data/products'
 import { RECENT_STREAMS } from './data/streams'
 import { pages, podcast, type PagePath } from './pages'
@@ -64,6 +65,8 @@ function metadata(path: PagePath) {
       PRODUCTS.map(p => ({ name: p.name, url: p.href }))))
   }
   if (home || path === '/videos') {
+    graph.push(itemList(url + '#news', 'Jackpots & Gambling News',
+      newsLists.top.map(story => ({ name: story.title, url: story.url }))))
     graph.push(itemList(url + (home ? '#watch' : '#highlights'), 'Latest Slot Machine Videos',
       RECENT_STREAMS.map(v => ({ name: v.title, url: 'https://www.youtube.com/watch?v=' + v.id }))))
   }
@@ -74,7 +77,7 @@ function metadata(path: PagePath) {
       contributor: creator,
     })
   }
-  // Feed titles are untrusted text, including potential end tags for the JSON script.
+  // All feed titles are untrusted, including potential end tags for the JSON script.
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
   const image = site + (home ? 'images/casino-crew-t-shirt.png' : 'images/face-corey.png')
   const alt = home ? 'The Slot Master 316 Casino Crew T-shirt' : 'Corey, The Slot Master 316'

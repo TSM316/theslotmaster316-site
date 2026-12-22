@@ -6,6 +6,7 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { MerchShowcase } from './components/MerchShowcase'
 import { UpcomingStrip } from './components/UpcomingStrip'
+import { NewsDrop } from './components/NewsDrop'
 import { WatchLive } from './components/WatchLive'
 import { Guide } from './components/Guide'
 import type { PagePath } from './pages'
@@ -26,7 +27,7 @@ export default function App({ path = '/' }: { path?: PagePath }) {
       >
         {home ? 'Skip to merch' : 'Skip to content'}
       </a>
-      <Header home={home} />
+      <Header home={home} hasNews={home || path === '/videos'} />
       <main id="main">
         {home ? (
           <>
@@ -34,6 +35,9 @@ export default function App({ path = '/' }: { path?: PagePath }) {
             <UpcomingStrip />
             <MerchShowcase />
             <WatchLive />
+            <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16">
+              <NewsDrop />
+            </div>
             <About />
           </>
         ) : <Guide path={path} />}

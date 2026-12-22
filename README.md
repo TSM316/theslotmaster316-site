@@ -33,3 +33,11 @@ npm run build
 - The production build renders the homepage, video guide, podcast, contact and about pages to static HTML and then hydrates the interactive elements in the browser. Keep the Render build command on `npm run build`, since bare `vite build` only builds the client. Serve only `dist`.
 - For new pages, update `src/pages.ts`, `src/components/Guide.tsx`, `src/prerender.tsx`, navigation and `public/sitemap.xml`. Keep canonical URLs and sitemap entries identical. The public site uses the domain without www. The product and video lists use the same catalog and upload data in the HTML and structured data. Do not add sale, rating or live status markup inferred from a schedule.
 - The legacy media and shop pages in `public` use instant HTML redirects. If moving them to Render HTTP 301 rules, remove the corresponding static pages in the same release because existing files take priority. Check both direct and trailing-slash visits. Keep the custom 404 for other unknown URLs.
+
+## 316 News Drop
+
+The homepage and video guide share the same news component and snapshot. Link to `/#news` or `/videos#news`. Top stories shows the four newest jackpot reports and four newest gambling headlines, in date order. The filters open up to twelve stories per topic. Timestamps are shown in Central time. Date-only releases retain their publisher's calendar date.
+
+The “Refresh jackpot and gambling news” GitHub Action checks the publisher feeds at minute 41 every third hour UTC and can be run from the Actions tab. It saves changes only to `src/data/news.json`. A new commit triggers a normal Render build. An unchanged feed avoids a deploy. A failure leaves the last saved headlines in place. An already open browser tab picks up published changes on the next page load.
+
+Run `python3 -B scripts/test_news.py` before editing the feed list or matching rules in `scripts/refresh_news.py`. Its action log lists the count per publisher. It keeps links, source, date, topic and headline only. The feed is automatically selected and may need editorial review. To correct a headline, edit its title in the JSON snapshot while keeping the same URL. To exclude a recurring item, also adjust the feed selection rules. The server and browser use the same snapshot and the site does not depend on live publisher requests.

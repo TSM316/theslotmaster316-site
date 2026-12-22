@@ -1,4 +1,5 @@
 import { ArrowUpRight, ChevronRight, Headphones, Play } from 'lucide-react'
+import { NewsDrop } from './NewsDrop'
 import { FEATURED_STREAM, LINKS } from '../config'
 import { RECENT_STREAMS } from '../data/streams'
 import { pages, podcast, type PagePath } from '../pages'
@@ -79,6 +80,9 @@ function Videos() {
           ))}
         </div>
       </section>
+      <div className="mt-16">
+        <NewsDrop />
+      </div>
       <section id="channels" className="mt-16">
         <h2 className={heading}>More from the 316</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">

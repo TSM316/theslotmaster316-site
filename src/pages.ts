@@ -6,7 +6,7 @@ export const pages = {
   },
   '/videos': {
     title: 'Sunday Night Slots Schedule & Videos | The Slot Master 316',
-    description: 'Find the Sunday Night Slots start time in your time zone, watch The Slot Master 316 live on YouTube or X, and catch up on bonus rounds and full replays.',
+    description: 'Get Sunday Night Slots show times, watch Corey’s latest slot videos and full replays, and catch up on casino jackpots and gambling news.',
     label: 'Slot videos and schedule',
   },
   '/podcast': {
