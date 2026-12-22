@@ -1,0 +1,39 @@
+name: Refresh jackpot and gambling news
+"on":
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-news.yml'
+      - 'scripts/refresh_news.py'
+      - 'scripts/test_news.py'
+  workflow_dispatch:
+  schedule:
+    - cron: '41 */3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: news-drop
+  cancel-in-progress: false
+jobs:
+  news:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test the feed parser
+        run: python3 -B scripts/test_news.py
+      - name: Collect attributed headlines from publisher feeds
+        run: python3 -B scripts/refresh_news.py
+      - name: Publish only changed headlines
+        run: |
+          if git diff --quiet -- src/data/news.json; then
+            exit 0
+          fi
+          git diff --check -- src/data/news.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- src/data/news.json
+          git commit -m 'Refresh jackpot and gambling headlines'
+          git pull --rebase origin main
+          git push origin HEAD:main
