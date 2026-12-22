@@ -34,7 +34,7 @@ function metadata(path: PagePath) {
   const identity = {
     '@type': 'Person', ...creator, name: BRAND.name, givenName: BRAND.creator,
     url: site + 'about', image: site + 'images/face-corey.webp',
-    sameAs: [LINKS.youtube, LINKS.instagram, LINKS.x],
+    sameAs: [LINKS.youtube, LINKS.twitch, LINKS.instagram, LINKS.x],
   }
   const graph: object[] = [
     {

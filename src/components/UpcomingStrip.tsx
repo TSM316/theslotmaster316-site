@@ -1,3 +1,4 @@
+import { SiteLink } from './SiteLink'
 import { Radio, Video } from 'lucide-react'
 import { LINKS } from '../config'
 
@@ -14,12 +15,21 @@ export function UpcomingStrip() {
             Bonus hunts, high-limit action, and handpays with the Casino Crew.
           </p>
         </article>
-        <article className="glass-card rounded-2xl p-5">
+        <article id="where-to-watch" className="glass-card rounded-2xl p-5">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Where to watch</p>
-          <h2 className="mt-2 font-display text-3xl text-white">YouTube and X</h2>
-          <p className="mt-2 text-sm text-white/70">
-            The Sunday show simulcasts on both channels at 9:00 PM CT.
-          </p>
+          <h2 className="mt-2 font-display text-3xl text-white">Sunday Night Slots</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {[
+              { label: 'YouTube', href: LINKS.youtubeLive },
+              { label: 'Twitch', href: LINKS.twitch },
+              { label: 'X', href: LINKS.x },
+            ].map(({ label, href }) => (
+              <SiteLink key={label} href={href} aria-label={`Watch on ${label}`}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-gold/50 px-3 text-sm font-semibold text-gold-bright hover:bg-gold/10">
+                {label}
+              </SiteLink>
+            ))}
+          </div>
         </article>
         <article className="glass-card flex flex-col justify-between rounded-2xl p-5">
           <div>
@@ -30,24 +40,20 @@ export function UpcomingStrip() {
             </p>
           </div>
           <div className="mt-4 flex flex-wrap gap-3">
-            <a
+            <SiteLink
               href={LINKS.youtubeStreams}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm font-semibold text-gold-bright"
             >
               <Video size={16} aria-hidden="true" />
               Stream archive
-            </a>
-            <a
+            </SiteLink>
+            <SiteLink
               href={LINKS.x}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm font-semibold text-gold-bright"
             >
               <Radio size={16} aria-hidden="true" />
               Follow on X
-            </a>
+            </SiteLink>
           </div>
         </article>
       </div>

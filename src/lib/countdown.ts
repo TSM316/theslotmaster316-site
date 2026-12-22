@@ -116,7 +116,7 @@ export function getSundayCountdown(now = new Date()): CountdownState {
       hours: 0,
       minutes: 0,
       seconds: 0,
-      targetLabel: 'Scheduled show time on YouTube and X',
+      targetLabel: 'Scheduled show time for Sunday Night Slots',
     }
   }
 

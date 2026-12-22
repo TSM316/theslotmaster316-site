@@ -1,3 +1,4 @@
+import { SiteLink } from './SiteLink'
 import { useState } from 'react'
 import { CalendarClock, ExternalLink, ListVideo, Play, Video } from 'lucide-react'
 import { FEATURED_STREAM, LINKS } from '../config'
@@ -18,15 +19,13 @@ export function WatchLive() {
             </p>
             <h2 className="mt-2 font-display text-5xl text-white sm:text-6xl">Sunday Night Slots Live &amp; Replays</h2>
           </div>
-          <a
+          <SiteLink
             href={LINKS.youtubeLive}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm font-semibold text-gold-bright hover:text-gold"
           >
             <Video size={16} aria-hidden="true" />
             Watch live on YouTube
-          </a>
+          </SiteLink>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
@@ -85,15 +84,13 @@ export function WatchLive() {
                   <ListVideo size={18} aria-hidden="true" />
                   {uploads ? 'Play featured replay' : 'Play latest uploads'}
                 </button>
-                <a
+                <SiteLink
                   href={uploads ? LINKS.uploadsPlaylist : LINKS.featuredStream}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-gold-bright"
                 >
                   <ExternalLink size={16} aria-hidden="true" />
                   {uploads ? 'Open uploads on YouTube' : 'Open this replay on YouTube'}
-                </a>
+                </SiteLink>
               </div>
             </div>
           </div>
@@ -107,7 +104,7 @@ export function WatchLive() {
             <ul className="mt-6 space-y-4 text-sm leading-6 text-white/75">
               <li className="rounded-xl border border-gold/20 bg-obsidian/50 p-4">
                 <p className="font-semibold text-gold-bright">Sundays 9:00 PM CT</p>
-                <p>Live on YouTube and X for bonus hunts, high-limit action, and handpays.</p>
+                <p>Watch live on YouTube, <SiteLink className="text-gold-bright underline underline-offset-4" href={LINKS.twitch}>Twitch</SiteLink> or X.</p>
               </li>
               <li className="rounded-xl border border-gold/20 bg-obsidian/50 p-4">
                 <p className="font-semibold text-gold-bright">New slot videos</p>
@@ -115,42 +112,36 @@ export function WatchLive() {
               </li>
               <li className="rounded-xl border border-gold/20 bg-obsidian/50 p-4">
                 <p className="font-semibold text-gold-bright">Missed a show?</p>
-                <a
+                <SiteLink
                   href={LINKS.youtubeStreams}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 underline underline-offset-4 hover:text-white"
                 >
                   Browse past streams on YouTube
                   <ExternalLink size={15} aria-hidden="true" />
-                </a>
+                </SiteLink>
               </li>
             </ul>
-            <a className="mt-5 inline-block font-semibold text-gold-bright underline underline-offset-4" href="/videos">
+            <SiteLink className="mt-5 inline-block font-semibold text-gold-bright underline underline-offset-4" href="/videos">
               Show times, full replays and slot highlights
-            </a>
+            </SiteLink>
           </aside>
         </div>
 
         <div className="mt-12">
           <div className="mb-5 flex items-end justify-between gap-4">
             <h3 className="font-display text-4xl text-white">Latest Slot Machine Videos</h3>
-            <a
+            <SiteLink
               href={LINKS.youtubeVideos}
-              target="_blank"
-              rel="noopener noreferrer"
               className="text-sm font-semibold text-gold-bright"
             >
               Latest on YouTube
-            </a>
+            </SiteLink>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {RECENT_STREAMS.map((video) => (
-              <a
+              <SiteLink
                 key={video.id}
                 href={`https://www.youtube.com/watch?v=${video.id}`}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="glass-card overflow-hidden rounded-2xl transition hover:border-gold/50"
               >
                 <img
@@ -166,7 +157,7 @@ export function WatchLive() {
                   <p className="text-xs uppercase tracking-[0.16em] text-gold">{video.published}</p>
                   <p className="mt-2 text-sm font-medium leading-6 text-white">{video.title}</p>
                 </div>
-              </a>
+              </SiteLink>
             ))}
           </div>
         </div>

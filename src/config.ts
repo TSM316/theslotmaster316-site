@@ -26,6 +26,7 @@ export const LINKS = {
   uploadsEmbed: `https://www.youtube-nocookie.com/embed/videoseries?list=${UPLOADS_PLAYLIST}`,
   featuredStream: `https://www.youtube.com/watch?v=${FEATURED_STREAM.id}`,
   featuredEmbed: `https://www.youtube-nocookie.com/embed/${FEATURED_STREAM.id}`,
+  twitch: 'https://www.twitch.tv/theslotmaster316',
   instagram: 'https://www.instagram.com/theslotmaster316/',
   x: 'https://x.com/SlotMaster316',
   amazon: 'https://www.amazon.com/shop/theslotmaster316',

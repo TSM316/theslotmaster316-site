@@ -1,3 +1,4 @@
+import { SiteLink } from './SiteLink'
 import { Check, ExternalLink, LoaderCircle } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { LINKS } from '../config'
@@ -141,16 +142,14 @@ function ProductCard({ product }: { product: Product }) {
         ) : (
           <p className="text-xs uppercase tracking-[0.16em] text-white/50">Official classic</p>
         )}
-        <a
+        <SiteLink
           href={product.href}
-          target="_blank"
-          rel="noopener noreferrer"
           className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-4 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-gold-bright"
         >
           {product.colors.length > 1 ? 'Choose color and size' : 'Shop on Fourthwall'}
           <span className="sr-only"> for {product.name}</span>
           <ExternalLink size={15} aria-hidden="true" />
-        </a>
+        </SiteLink>
       </div>
     </article>
   )
@@ -216,14 +215,12 @@ export function MerchShowcase() {
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Still in rotation</p>
                 <h3 className="mt-1 font-display text-4xl text-white">Classics</h3>
               </div>
-              <a
+              <SiteLink
                 href={LINKS.catalog}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="text-sm font-semibold text-gold-bright hover:text-gold"
               >
                 Shop All Merch
-              </a>
+              </SiteLink>
             </div>
             <div className="grid gap-6 md:grid-cols-2">
               {classics.map((product) => (
@@ -235,8 +232,8 @@ export function MerchShowcase() {
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 border-t border-gold/20 pt-6 text-sm">
           <p className="text-white/75">Questions about your order?</p>
-          <a className="font-semibold text-gold-bright hover:underline" href={LINKS.support}>Contact store support</a>
-          <a className="font-semibold text-gold-bright hover:underline" href={LINKS.returns}>Returns &amp; FAQ</a>
+          <SiteLink className="font-semibold text-gold-bright hover:underline" href={LINKS.support}>Contact store support</SiteLink>
+          <SiteLink className="font-semibold text-gold-bright hover:underline" href={LINKS.returns}>Returns &amp; FAQ</SiteLink>
         </div>
       </div>
     </section>

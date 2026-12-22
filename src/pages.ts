@@ -1,7 +1,7 @@
 export const pages = {
   '/': {
     title: 'The Slot Master 316 | Live Casino Slots & Official Merch',
-    description: 'Watch Sunday Night Slots with Corey at 9 PM Central on YouTube and X. Catch slot machine bonus hunts, replay casino highlights and shop Casino Crew shirts.',
+    description: 'Watch Sunday Night Slots with Corey at 9 PM Central on YouTube, Twitch or X. Catch bonus hunts, replay casino highlights and shop Casino Crew shirts.',
     label: 'The Slot Master 316',
   },
   '/videos': {

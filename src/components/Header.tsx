@@ -1,15 +1,16 @@
+import { SiteLink } from './SiteLink'
 import { Menu, ShoppingBag, X } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { LINKS } from '../config'
 
-export function Header({ home, hasNews }: { home: boolean; hasNews: boolean }) {
+export function Header({ home, hasNewsAndSchedule }: { home: boolean; hasNewsAndSchedule: boolean }) {
   const prefix = home ? '' : '/'
   const nav = [
     { href: prefix + '#new-drop', label: 'Merch' },
     { href: prefix + '#watch', label: 'Watch Live' },
     { href: '/videos', label: 'Videos' },
-    { href: hasNews ? '#news' : '/#news', label: 'News' },
-    { href: home ? '#schedule' : '/videos#schedule', label: 'Schedule' },
+    { href: hasNewsAndSchedule ? '#news' : '/#news', label: 'News' },
+    { href: hasNewsAndSchedule ? '#schedule' : '/videos#schedule', label: 'Schedule' },
     { href: '/podcast', label: 'Podcast' },
     { href: '/about', label: 'About' },
   ]
@@ -27,33 +28,31 @@ export function Header({ home, hasNews }: { home: boolean; hasNews: boolean }) {
       }}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <a href={home ? '#top' : '/'} onClick={() => setOpen(false)} className="font-display text-xl min-[390px]:text-2xl tracking-[0.14em] text-gold-bright sm:text-3xl">
+        <SiteLink href={home ? '#top' : '/'} onClick={() => setOpen(false)} className="font-display text-xl min-[390px]:text-2xl tracking-[0.14em] text-gold-bright sm:text-3xl">
           THE SLOT MASTER 316
-        </a>
+        </SiteLink>
 
         <nav className="hidden items-center gap-4 lg:flex xl:gap-6" aria-label="Primary">
           {nav.map((item) => (
-            <a
+            <SiteLink
               key={item.href}
               href={item.href}
               className="text-sm font-medium tracking-wide text-white/80 transition hover:text-gold-bright"
             >
               {item.label}
-            </a>
+            </SiteLink>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
+          <SiteLink
             href={LINKS.shop}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-gold px-3 py-2 text-sm font-semibold text-obsidian transition hover:bg-gold-bright sm:px-4"
           >
             <ShoppingBag size={16} aria-hidden="true" />
             <span className="hidden sm:inline">Shop Merch</span>
             <span className="sm:hidden">Shop</span>
-          </a>
+          </SiteLink>
           <button
             ref={toggle}
             type="button"
@@ -72,24 +71,22 @@ export function Header({ home, hasNews }: { home: boolean; hasNews: boolean }) {
         <nav id="mobile-nav" className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-gold/15 px-4 py-4 lg:hidden" aria-label="Mobile">
           <div className="flex flex-col gap-3">
             {nav.map((item) => (
-              <a
+              <SiteLink
                 key={item.href}
                 href={item.href}
                 className="py-1 text-base text-white/85"
                 onClick={() => setOpen(false)}
               >
                 {item.label}
-              </a>
+              </SiteLink>
             ))}
-            <a
+            <SiteLink
               href={LINKS.shop}
-              target="_blank"
-              rel="noopener noreferrer"
               className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-gold px-4 py-2 text-sm font-semibold text-obsidian"
             >
               <ShoppingBag size={16} aria-hidden="true" />
               Shop Merch
-            </a>
+            </SiteLink>
           </div>
         </nav>
       ) : null}

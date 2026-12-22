@@ -1,3 +1,4 @@
+import { SiteLink } from './SiteLink'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import {
   analyticsConfigured, analyticsKey, applyChoice, privacyRequested, savedChoice, type Choice,
@@ -101,7 +102,7 @@ function ConsentPanel() {
             {settings && <strong>Analytics is {choice === 'allow' ? 'on' : 'off'}. </strong>}
             With your permission, Google Analytics uses cookies to count visits and see which links,
             videos and shirt colors people choose. Change your choice anytime in the footer.{' '}
-            <a href="/privacy/" className="text-gold-bright underline underline-offset-4">Privacy policy</a>
+            <SiteLink href="/privacy/" className="text-gold-bright underline underline-offset-4">Privacy policy</SiteLink>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" className={buttonStyle} onClick={() => choose('decline')}>

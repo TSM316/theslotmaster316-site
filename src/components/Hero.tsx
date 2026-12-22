@@ -1,3 +1,4 @@
+import { SiteLink } from './SiteLink'
 import { Play, ShoppingBag } from 'lucide-react'
 import { BRAND, LINKS } from '../config'
 import { CountdownTimer } from './CountdownTimer'
@@ -22,26 +23,24 @@ export function Hero() {
           </p>
           <p className="mt-5 max-w-xl text-base leading-7 text-white/75 sm:text-lg">
             Join Corey and the Casino Crew for Sunday Night Slots, live from the casino floor
-            every Sunday at 9 PM Central on YouTube and X. Catch slot machine bonus hunts,
+            every Sunday at 9 PM Central on YouTube, Twitch or X. Catch slot machine bonus hunts,
             high-limit sessions and the occasional handpay.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
+            <SiteLink
               href="#new-drop"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-obsidian transition hover:bg-gold-bright"
             >
               <ShoppingBag size={18} aria-hidden="true" />
               Shop the New Drop
-            </a>
-            <a
+            </SiteLink>
+            <SiteLink
               href={LINKS.youtubeLive}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-gold/40 px-6 py-3 text-sm font-semibold text-gold-bright transition hover:border-gold hover:bg-gold/10"
             >
               <Play size={18} aria-hidden="true" />
               Watch Live on YouTube
-            </a>
+            </SiteLink>
           </div>
           <div className="mt-8 max-w-xl">
             <CountdownTimer />
@@ -76,7 +75,7 @@ export function Hero() {
               <span>High-Limit Action</span>
               <span>Handpays</span>
               <span>Casino Crew</span>
-              <span>YouTube and X</span>
+              <span>YouTube · Twitch · X</span>
               <span>New Merch Drop</span>
             </div>
           ))}

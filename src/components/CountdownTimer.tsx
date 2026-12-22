@@ -1,3 +1,4 @@
+import { SiteLink } from './SiteLink'
 import { Radio } from 'lucide-react'
 import { LINKS } from '../config'
 import { useSundayCountdown } from '../hooks/useSundayCountdown'
@@ -11,10 +12,8 @@ export function CountdownTimer({ compact = false }: { compact?: boolean }) {
 
   if (countdown?.isLive) {
     return (
-      <a
+      <SiteLink
         href={LINKS.youtubeLive}
-        target="_blank"
-        rel="noopener noreferrer"
         className="glass-card flex items-center justify-between gap-4 rounded-2xl px-5 py-4"
       >
         <div className="flex items-center gap-3">
@@ -25,7 +24,7 @@ export function CountdownTimer({ compact = false }: { compact?: boolean }) {
           </div>
         </div>
         <Radio className="text-gold" size={22} aria-hidden="true" />
-      </a>
+      </SiteLink>
     )
   }
 

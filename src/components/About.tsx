@@ -1,3 +1,4 @@
+import { SiteLink } from './SiteLink'
 import { ExternalLink } from 'lucide-react'
 import { LINKS } from '../config'
 
@@ -33,29 +34,25 @@ export function About() {
               when things were getting good.
             </p>
             <p>
-              <a className="text-gold-bright underline underline-offset-4" href="/about">Meet Corey and the Casino Crew</a>
+              <SiteLink className="text-gold-bright underline underline-offset-4" href="/about">Meet Corey and the Casino Crew</SiteLink>
               {' '}or hear the stories behind the streams on the{' '}
-              <a className="text-gold-bright underline underline-offset-4" href="/podcast">3 Guys 1 Broad podcast</a>.
+              <SiteLink className="text-gold-bright underline underline-offset-4" href="/podcast">3 Guys 1 Broad podcast</SiteLink>.
             </p>
           </div>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
+            <SiteLink
               href={LINKS.amazon}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-semibold text-obsidian hover:bg-gold-bright"
             >
               Amazon Gear Storefront
               <ExternalLink size={15} aria-hidden="true" />
-            </a>
-            <a
+            </SiteLink>
+            <SiteLink
               href={LINKS.youtube}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full border border-gold/35 px-5 py-3 text-sm font-semibold text-gold-bright hover:bg-gold/10"
             >
               Subscribe on YouTube
-            </a>
+            </SiteLink>
           </div>
         </div>
       </div>

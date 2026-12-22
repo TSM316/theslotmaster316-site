@@ -27,7 +27,7 @@ export default function App({ path = '/' }: { path?: PagePath }) {
       >
         {home ? 'Skip to merch' : 'Skip to content'}
       </a>
-      <Header home={home} hasNews={home || path === '/videos'} />
+      <Header home={home} hasNewsAndSchedule={home || path === '/videos'} />
       <main id="main">
         {home ? (
           <>
@@ -42,7 +42,7 @@ export default function App({ path = '/' }: { path?: PagePath }) {
           </>
         ) : <Guide path={path} />}
       </main>
-      <Footer />
+      <Footer home={home} />
       <AnalyticsConsent />
     </div>
   )

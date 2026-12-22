@@ -1,3 +1,4 @@
+import { SiteLink } from './SiteLink'
 import { useState } from 'react'
 import { ArrowUpRight, Newspaper, Radio, Trophy } from 'lucide-react'
 import { newsLists } from '../data/newsWire'
@@ -55,7 +56,7 @@ export function NewsDrop() {
           const Icon = jackpot ? Trophy : Newspaper
           return (
             <li key={story.url}>
-              <a href={story.url} target="_blank" rel="noopener noreferrer" data-news-topic={story.category}
+              <SiteLink href={story.url} data-news-topic={story.category}
                 className="group flex items-center gap-3 px-4 py-4 transition-colors hover:bg-gold/5 focus-visible:outline-offset-[-4px] sm:gap-5 sm:px-6">
                 <span className={`hidden size-10 shrink-0 place-items-center rounded-full sm:grid ${
                   jackpot ? 'bg-gold/10 text-gold-bright' : 'bg-white/5 text-white/70'
@@ -73,16 +74,16 @@ export function NewsDrop() {
                     <span className="border-l border-white/25 pl-2.5">{story.source}</span>
                     <time dateTime={story.published} className="tabular-nums">{publishedAt(story.published)}</time>
                   </p>
-                  <span className="sr-only">Opens the original story in a new tab</span>
+                  <span className="sr-only">Opens the original story in a new tab or window</span>
                 </div>
                 <ArrowUpRight size={19} className="shrink-0 text-white/45 group-hover:text-gold-bright" aria-hidden="true" />
-              </a>
+              </SiteLink>
             </li>
           )
         })}
       </ul>
       <p className="mt-3 text-xs leading-5 text-white/60">
-        We check for new stories every three hours. Times are Central. Each headline opens the publisher’s original report.
+        We check for new stories every three hours. Times are Central. Each headline opens the original report in a new tab or window.
       </p>
     </section>
   )
