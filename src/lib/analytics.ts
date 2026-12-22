@@ -148,6 +148,7 @@ function track(event: MouseEvent) {
     return send('stream_click', { destination: href === LINKS.youtubeLive ? 'live' : 'streams' })
   }
   if (href === LINKS.youtubeVideos) return send('replay_click', { destination: 'videos' })
+  if (control.href === LINKS.uploadsPlaylist) return send('replay_click', { destination: 'youtube_uploads' })
   if (href === 'https://www.youtube.com/watch') {
     const videoId = new URLSearchParams(control.search).get('v')
     const video = [FEATURED_STREAM, ...RECENT_STREAMS].find(v => v.id === videoId)

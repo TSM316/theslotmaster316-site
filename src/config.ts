@@ -22,6 +22,7 @@ export const LINKS = {
   youtubeLive: `${YOUTUBE_CHANNEL}/live`,
   youtubeStreams: `${YOUTUBE_CHANNEL}/streams`,
   youtubeVideos: `${YOUTUBE_CHANNEL}/videos`,
+  uploadsPlaylist: `https://www.youtube.com/playlist?list=${UPLOADS_PLAYLIST}`,
   uploadsEmbed: `https://www.youtube-nocookie.com/embed/videoseries?list=${UPLOADS_PLAYLIST}`,
   featuredStream: `https://www.youtube.com/watch?v=${FEATURED_STREAM.id}`,
   featuredEmbed: `https://www.youtube-nocookie.com/embed/${FEATURED_STREAM.id}`,

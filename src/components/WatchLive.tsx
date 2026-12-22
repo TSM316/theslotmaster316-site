@@ -86,13 +86,13 @@ export function WatchLive() {
                   {uploads ? 'Play featured replay' : 'Play latest uploads'}
                 </button>
                 <a
-                  href={uploads ? LINKS.youtubeVideos : LINKS.featuredStream}
+                  href={uploads ? LINKS.uploadsPlaylist : LINKS.featuredStream}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-gold-bright"
                 >
                   <ExternalLink size={16} aria-hidden="true" />
-                  {uploads ? 'Browse videos on YouTube' : 'Open this replay on YouTube'}
+                  {uploads ? 'Open uploads on YouTube' : 'Open this replay on YouTube'}
                 </a>
               </div>
             </div>
