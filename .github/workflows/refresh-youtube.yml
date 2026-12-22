@@ -1,0 +1,35 @@
+name: Refresh homepage video cards
+"on":
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-youtube.yml'
+      - 'scripts/refresh-youtube.py'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: homepage-video-cards
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch the public YouTube Atom feed
+        run: python3 scripts/refresh-youtube.py
+      - name: Publish only when the video cards changed
+        run: |
+          if git diff --quiet -- src/data/streams.ts; then
+            exit 0
+          fi
+          git diff --check -- src/data/streams.ts
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- src/data/streams.ts
+          git commit -m 'Refresh latest YouTube videos'
+          git push origin HEAD:"$GITHUB_REF"
