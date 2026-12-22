@@ -1,5 +1,5 @@
 import { Menu, ShoppingBag, X } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { LINKS } from '../config'
 
 const NAV = [
@@ -7,16 +7,25 @@ const NAV = [
   { href: '#watch', label: 'Watch Live' },
   { href: '#schedule', label: 'Schedule' },
   { href: '#about', label: 'About' },
-  { href: '#shop', label: 'Shop All' },
+  { href: LINKS.catalog, label: 'Shop All' },
 ]
 
 export function Header() {
   const [open, setOpen] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gold/20 bg-obsidian/85 backdrop-blur-xl">
+    <header
+      className="sticky top-0 z-50 border-b border-gold/20 bg-obsidian/85 backdrop-blur-xl"
+      onKeyDown={(event) => {
+        if (open && event.key === 'Escape') {
+          setOpen(false)
+          toggle.current?.focus()
+        }
+      }}
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <a href="#top" className="font-display text-2xl tracking-[0.14em] text-gold-bright sm:text-3xl">
+        <a href="#top" onClick={() => setOpen(false)} className="font-display text-xl min-[390px]:text-2xl tracking-[0.14em] text-gold-bright sm:text-3xl">
           THE SLOT MASTER 316
         </a>
 
@@ -44,10 +53,11 @@ export function Header() {
             <span className="sm:hidden">Shop</span>
           </a>
           <button
+            ref={toggle}
             type="button"
             className="inline-flex rounded-full border border-gold/30 p-2 text-gold-bright lg:hidden"
             aria-expanded={open}
-            aria-controls="mobile-nav"
+            aria-controls={open ? 'mobile-nav' : undefined}
             onClick={() => setOpen((value) => !value)}
           >
             {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
@@ -57,13 +67,13 @@ export function Header() {
       </div>
 
       {open ? (
-        <nav id="mobile-nav" className="border-t border-gold/15 px-4 py-4 lg:hidden" aria-label="Mobile">
+        <nav id="mobile-nav" className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-gold/15 px-4 py-4 lg:hidden" aria-label="Mobile">
           <div className="flex flex-col gap-3">
             {NAV.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="text-base text-white/85"
+                className="py-1 text-base text-white/85"
                 onClick={() => setOpen(false)}
               >
                 {item.label}

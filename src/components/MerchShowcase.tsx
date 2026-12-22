@@ -12,11 +12,28 @@ const FILTERS: { id: FilterId; label: string }[] = [
 ]
 
 function ProductCard({ product }: { product: Product }) {
+  const classic = product.category === 'classic'
+  const width = classic ? 1200 : 1024
+  const base = product.image?.replace(/\.webp$/, '')
+  const sizes = classic
+    ? '(min-width: 1280px) 604px, (min-width: 768px) calc(50vw - 36px), 100vw'
+    : '(min-width: 1280px) 394px, (min-width: 640px) calc(50vw - 36px), 100vw'
+
   return (
     <article className="glass-card product-zoom overflow-hidden rounded-2xl">
       <div className="relative aspect-square overflow-hidden bg-[#ece7dc]">
         {product.image ? (
-          <img src={product.image} alt={product.name} className="h-full w-full object-cover" />
+          <img
+            src={product.image}
+            srcSet={`${base}-400.webp 400w, ${base}-800.webp 800w, ${product.image} ${width}w`}
+            sizes={sizes}
+            width={width}
+            height={classic ? 1600 : 1024}
+            loading="lazy"
+            decoding="async"
+            alt={product.name}
+            className="h-full w-full object-cover"
+          />
         ) : (
           <div className="flex h-full items-center justify-center bg-panel px-6 text-center">
             <p className="font-display text-4xl tracking-[0.08em] text-gold-bright">{product.name}</p>
@@ -55,7 +72,7 @@ function ProductCard({ product }: { product: Product }) {
           rel="noopener noreferrer"
           className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-4 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-gold-bright"
         >
-          Shop on Fourthwall
+          Shop on Fourthwall<span className="sr-only"> for {product.name}</span>
           <ExternalLink size={15} aria-hidden="true" />
         </a>
       </div>
@@ -86,11 +103,12 @@ export function MerchShowcase() {
               drop, then shop the official Fourthwall store.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div role="group" aria-label="Filter merchandise" className="flex flex-wrap gap-2">
             {FILTERS.map((item) => (
               <button
                 key={item.id}
                 type="button"
+                aria-pressed={filter === item.id}
                 onClick={() => setFilter(item.id)}
                 className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
                   filter === item.id
@@ -103,6 +121,8 @@ export function MerchShowcase() {
             ))}
           </div>
         </div>
+
+        <p role="status" className="sr-only">{visible.length} items shown</p>
 
         {newDrop.length > 0 ? (
           <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
@@ -120,7 +140,7 @@ export function MerchShowcase() {
                 <h3 className="mt-1 font-display text-4xl text-white">Classics</h3>
               </div>
               <a
-                href={LINKS.shop}
+                href={LINKS.catalog}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm font-semibold text-gold-bright hover:text-gold"
@@ -135,6 +155,12 @@ export function MerchShowcase() {
             </div>
           </div>
         ) : null}
+
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 border-t border-gold/20 pt-6 text-sm">
+          <p className="text-white/75">Questions about your order?</p>
+          <a className="font-semibold text-gold-bright hover:underline" href={LINKS.support}>Contact store support</a>
+          <a className="font-semibold text-gold-bright hover:underline" href={LINKS.returns}>Returns &amp; FAQ</a>
+        </div>
       </div>
     </section>
   )

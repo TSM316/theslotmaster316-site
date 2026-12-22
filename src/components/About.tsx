@@ -8,7 +8,11 @@ export function About() {
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="hero-portrait mx-auto w-full max-w-sm rounded-[1.5rem]">
           <img
-            src="/images/face-corey.png"
+            src="/images/face-corey.webp"
+            width={392}
+            height={610}
+            loading="lazy"
+            decoding="async"
             alt="Corey, known on stream as The Slot Master 316"
           />
         </div>
@@ -32,7 +36,7 @@ export function About() {
             <p>
               This is entertainment from a real casino floor, with a community that treats every
               Sunday like a hometown broadcast. If you want the gear Corey and the crew wear on
-              stream, the official merch store and Amazon storefront are the place to start.
+              stream, visit the official merch store or browse the Amazon storefront.
             </p>
           </div>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

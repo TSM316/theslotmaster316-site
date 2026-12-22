@@ -29,18 +29,20 @@ const WEEKDAY_INDEX: Record<string, number> = {
   Sat: 6,
 }
 
+const chicagoTime = new Intl.DateTimeFormat('en-US', {
+  timeZone: SCHEDULE.timezone,
+  weekday: 'short',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: 'numeric',
+  second: 'numeric',
+  hourCycle: 'h23',
+})
+
 function getChicagoParts(date: Date): ChicagoParts {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: SCHEDULE.timezone,
-    weekday: 'short',
-    year: 'numeric',
-    month: 'numeric',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: 'numeric',
-    second: 'numeric',
-    hourCycle: 'h23',
-  }).formatToParts(date)
+  const parts = chicagoTime.formatToParts(date)
 
   const read = (type: Intl.DateTimeFormatPartTypes) =>
     parts.find((part) => part.type === type)?.value ?? '0'
@@ -114,7 +116,7 @@ export function getSundayCountdown(now = new Date()): CountdownState {
       hours: 0,
       minutes: 0,
       seconds: 0,
-      targetLabel: 'Live now on YouTube and X',
+      targetLabel: 'Scheduled show time on YouTube and X',
     }
   }
 

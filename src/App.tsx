@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react'
 import { About } from './components/About'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
@@ -7,6 +8,12 @@ import { UpcomingStrip } from './components/UpcomingStrip'
 import { WatchLive } from './components/WatchLive'
 
 export default function App() {
+  // Follow incoming section links after React has mounted their targets.
+  useLayoutEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   return (
     <div className="min-h-screen bg-obsidian text-white">
       <a

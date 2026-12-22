@@ -1,18 +1,15 @@
 import { CalendarClock, Play, Video } from 'lucide-react'
 import { FEATURED_STREAM, LINKS } from '../config'
 import { RECENT_STREAMS } from '../data/streams'
-import { useSundayCountdown } from '../hooks/useSundayCountdown'
 
 export function WatchLive() {
-  const countdown = useSundayCountdown()
-
   return (
     <section id="watch" className="bg-panel py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">
-              {countdown.isLive ? 'Now Playing' : 'Next Live Stream'}
+              Sundays at 9 PM Central
             </p>
             <h2 className="mt-2 font-display text-5xl text-white sm:text-6xl">Watch Live</h2>
           </div>
@@ -23,7 +20,7 @@ export function WatchLive() {
             className="inline-flex items-center gap-2 text-sm font-semibold text-gold-bright hover:text-gold"
           >
             <Video size={16} aria-hidden="true" />
-            Watch on YouTube
+            Watch live on YouTube
           </a>
         </div>
 
@@ -32,6 +29,7 @@ export function WatchLive() {
             <div className="aspect-video bg-black">
               <iframe
                 className="h-full w-full"
+                loading="lazy"
                 src={LINKS.featuredEmbed}
                 title={FEATURED_STREAM.title}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -41,7 +39,7 @@ export function WatchLive() {
             </div>
             <div className="p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
-                Featured stream
+                Featured replay
               </p>
               <h3 className="mt-2 text-xl font-semibold text-white">{FEATURED_STREAM.title}</h3>
               <a
@@ -51,7 +49,7 @@ export function WatchLive() {
                 className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold-bright"
               >
                 <Play size={16} aria-hidden="true" />
-                Open this stream on YouTube
+                Open this replay on YouTube
               </a>
             </div>
           </div>
@@ -81,14 +79,14 @@ export function WatchLive() {
 
         <div className="mt-12">
           <div className="mb-5 flex items-end justify-between gap-4">
-            <h3 className="font-display text-4xl text-white">Recent Streams</h3>
+            <h3 className="font-display text-4xl text-white">Casino Highlights</h3>
             <a
               href={LINKS.youtube}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-semibold text-gold-bright"
             >
-              View the channel
+              Latest on YouTube
             </a>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -102,7 +100,11 @@ export function WatchLive() {
               >
                 <img
                   src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
-                  alt={video.title}
+                  alt=""
+                  width={480}
+                  height={360}
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-video w-full object-cover"
                 />
                 <div className="p-4">

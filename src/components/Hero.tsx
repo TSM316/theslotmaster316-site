@@ -51,7 +51,11 @@ export function Hero() {
           <div className="absolute -inset-6 rounded-[2rem] bg-gold/15 blur-3xl" />
           <div className="hero-portrait hero-portrait-billboard relative rounded-[1.6rem]">
             <img
-              src="/images/face-corey.png"
+              src="/images/face-corey.webp"
+              width={392}
+              height={610}
+              fetchPriority="high"
+              decoding="async"
               alt="Corey, The Slot Master 316, reacting during a casino session"
             />
           </div>
@@ -63,7 +67,7 @@ export function Hero() {
       </div>
 
       <div className="relative overflow-hidden border-y border-gold/20 bg-panel/80 py-3">
-        <div className="marquee-track gap-10 text-sm font-semibold uppercase tracking-[0.24em] text-gold/80">
+        <div aria-hidden="true" className="marquee-track gap-10 text-sm font-semibold uppercase tracking-[0.24em] text-gold/80">
           {Array.from({ length: 2 }).map((_, index) => (
             <div key={index} className="flex gap-10 px-5">
               <span>Sunday 9 PM CT</span>

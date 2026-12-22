@@ -18,6 +18,9 @@ export const LINKS = {
   x: 'https://x.com/SlotMaster316',
   amazon: 'https://www.amazon.com/shop/theslotmaster316',
   shop: SHOP_BASE_URL,
+  catalog: `${SHOP_BASE_URL}/collections/all`,
+  support: `${SHOP_BASE_URL}/contact`,
+  returns: `${SHOP_BASE_URL}/pages/returns-faq`,
   bubbasPicks: 'https://www.youtube.com/@BubbasPicks316',
   threeGuysOneBroad: 'https://www.youtube.com/@3Guys1Broad',
 } as const

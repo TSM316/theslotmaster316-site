@@ -1,5 +1,7 @@
 import { LINKS } from '../config'
 
+const COPYRIGHT_YEAR = new Date().getFullYear()
+
 const SOCIALS = [
   { href: LINKS.youtube, label: 'YouTube' },
   { href: LINKS.instagram, label: 'Instagram' },
@@ -55,7 +57,15 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mt-8 text-sm text-white/45">© 2026 The Slot Master 316</p>
+        <div className="mt-8 border-t border-gold/15 pt-6 text-sm leading-6 text-white/70">
+          <p>
+            Casino content is for adults of legal gambling age. Gambling involves risk and can lead to losses.{' '}
+            <a className="text-gold-bright underline underline-offset-4" href="https://www.ncpgambling.org/help-treatment/">
+              Get confidential support
+            </a>
+          </p>
+          <p className="mt-3">© {COPYRIGHT_YEAR} The Slot Master 316</p>
+        </div>
       </div>
     </footer>
   )

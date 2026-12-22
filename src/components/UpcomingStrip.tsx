@@ -1,17 +1,14 @@
 import { Radio, Video } from 'lucide-react'
 import { LINKS } from '../config'
-import { useSundayCountdown } from '../hooks/useSundayCountdown'
 
 export function UpcomingStrip() {
-  const countdown = useSundayCountdown()
-
   return (
     <section className="border-b border-gold/15 bg-panel">
       <div className="mx-auto grid max-w-7xl gap-4 px-4 py-6 sm:px-6 md:grid-cols-3">
         <article className="glass-card rounded-2xl p-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Upcoming stream</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Weekly stream</p>
           <h2 className="mt-2 font-display text-3xl text-white">
-            {countdown.isLive ? 'Live right now' : 'Sunday 9:00 PM CT'}
+            Sunday 9:00 PM CT
           </h2>
           <p className="mt-2 text-sm text-white/70">
             Bonus hunts, high-limit action, and handpays with the Casino Crew.
