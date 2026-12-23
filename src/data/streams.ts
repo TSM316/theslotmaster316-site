@@ -6,8 +6,13 @@ export type StreamVideo = {
 
 export const RECENT_STREAMS: StreamVideo[] = [
   {
+    "id": "Optq5k6hx2Q",
+    "title": "Cash Machine $1 Slot Ten Spin Challenge - 1-5-5 Hit on Max Bet",
+    "published": "Dec 23, 2026"
+  },
+  {
     "id": "Q5RLfijEykE",
-    "title": "LIVE Slot Machine Play for 22 Day: Chasing a MAJOR Jackpot Tonight!",
+    "title": "22 Day Live: The Hunt For The MAJOR JACKPOT Continues!",
     "published": "Dec 22, 2026"
   },
   {
@@ -19,10 +24,5 @@ export const RECENT_STREAMS: StreamVideo[] = [
     "id": "DLaem4DcVEg",
     "title": "$175 Dragon Cash Hold and Spin Bonus on a $5 Bet - Mini Ball Slot Win",
     "published": "Dec 22, 2026"
-  },
-  {
-    "id": "NiZRqGcBzjg",
-    "title": "We SMACKED the Major Jackpot on a $7.50 Bet! (Huge Win)",
-    "published": "Dec 21, 2026"
   }
 ]
