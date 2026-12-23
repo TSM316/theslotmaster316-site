@@ -11,6 +11,11 @@ export const RECENT_STREAMS: StreamVideo[] = [
     "published": "Dec 22, 2026"
   },
   {
+    "id": "-d0HHvbXNfA",
+    "title": "Games I Don't Normally Play: Coin Catch Locking Frames Ran Me Up to $714",
+    "published": "Dec 22, 2026"
+  },
+  {
     "id": "DLaem4DcVEg",
     "title": "$175 Dragon Cash Hold and Spin Bonus on a $5 Bet - Mini Ball Slot Win",
     "published": "Dec 22, 2026"
@@ -18,11 +23,6 @@ export const RECENT_STREAMS: StreamVideo[] = [
   {
     "id": "NiZRqGcBzjg",
     "title": "We SMACKED the Major Jackpot on a $7.50 Bet! (Huge Win)",
-    "published": "Dec 21, 2026"
-  },
-  {
-    "id": "wnbZjdN5C6s",
-    "title": "$212.50 Dragon Cash Hold and Spin - 11 Balls Collected on a $12.50 Bet Slot Bonus",
     "published": "Dec 21, 2026"
   }
 ]
