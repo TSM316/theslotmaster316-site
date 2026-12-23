@@ -1,7 +1,38 @@
 @import "tailwindcss";
 
+/* The narrow headline face must be available for the first layout. */
+@font-face {
+  font-family: "Bebas Neue";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("./fonts/bebas-neue-latin.woff2?inline") format("woff2");
+}
+
+/* Match the width of "THE SLOT MASTER" while the display face decodes. */
+@font-face {
+  font-family: "Display Roboto";
+  src: local("Roboto Regular"), local("Roboto-Regular"), local("Roboto");
+  size-adjust: 62%;
+}
+
+@font-face {
+  font-family: "Display Arial";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 58%;
+}
+
+/* Keep the fallback for this view if the local variable font arrives late. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: optional;
+  src: url("./fonts/inter-latin.woff2") format("woff2");
+}
+
 @theme {
-  --font-display: "Bebas Neue", sans-serif;
+  --font-display: "Bebas Neue", "Display Roboto", "Display Arial", sans-serif;
   --font-sans: "Inter", sans-serif;
   --color-obsidian: #09090d;
   --color-panel: #111118;
@@ -71,12 +102,15 @@ body {
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
 }
 
-.grain {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  opacity: 0.09;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+/* Skip the decorative SVG noise filter on narrow screens. */
+@media (min-width: 48rem) {
+  .grain {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0.09;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  }
 }
 
 .hero-portrait {

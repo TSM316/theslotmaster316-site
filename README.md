@@ -22,6 +22,13 @@ npm run dev
 npm run build
 ```
 
+## Fonts and first paint
+
+- The two Latin WOFF2 files in `src/fonts` are local copies of the original Bebas Neue 400 and Inter variable fonts. Keep the corresponding notices in `public/fonts` when updating the files.
+- Bebas Neue is embedded in the CSS. The system font may stay in use for body text on a slow first visit. Inter is preloaded only from 48rem up, so it does not compete for early mobile bandwidth.
+- The page builder inlines the single compiled stylesheet up to 64 KiB. It keeps Vite’s normal stylesheet links for larger or split bundles. Inspect the built pages if asset names or stylesheets change.
+- Check both cold and cached loads, including the Sunday live state. Compare layout shifts and paint timings under the same conditions and verify the browser makes no Google Fonts requests.
+
 ## Maintaining the homepage
 
 - Run `npm ci`, `npm run lint` and `npm run build` before publishing. The static host serves `dist`.

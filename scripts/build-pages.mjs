@@ -14,7 +14,18 @@ await build({
   },
 })
 const { renderPages } = await import('../dist-ssr/prerender.mjs')
-const shell = await readFile('dist/index.html', 'utf8')
+// Inline the small Vite stylesheet in each prerendered page. Keep the hashed
+// CSS link if the bundle grows or a future build splits it into multiple files.
+const template = await readFile('dist/index.html', 'utf8')
+const styles = [...template.matchAll(/<link rel="stylesheet"[^>]* href="(\/assets\/[^"]+\.css)"[^>]*>/g)]
+let shell = template
+if (styles.length === 1) {
+  const [tag, href] = styles[0]
+  const css = await readFile('dist' + href, 'utf8')
+  if (Buffer.byteLength(css) <= 64 * 1024 && !/<\/style/i.test(css)) {
+    shell = template.replace(tag, () => '<style>' + css + '</style>')
+  }
+}
 const sitemap = await readFile('dist/sitemap.xml', 'utf8')
 const root = '<div id="root"></div>'
 assert(shell.includes(root) && shell.includes('<title>'), 'Page template changed')
