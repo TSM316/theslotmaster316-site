@@ -26,8 +26,8 @@ function Intro({ lead, accent, text }: { lead: string; accent: string; text: str
 function SupportLinks() {
   return (
     <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-      <SiteLink className={more} href={LINKS.twitchSubscribe}>Subscribe on Twitch</SiteLink>
       <SiteLink className={more} href={LINKS.youtubeJoin}>Become a YouTube member</SiteLink>
+      <SiteLink className={more} href={LINKS.twitchSubscribe}>Subscribe on Twitch</SiteLink>
     </div>
   )
 }
@@ -159,7 +159,7 @@ function Profile() {
           </section>
           <section>
             <h2 className="mb-2 font-display text-3xl text-white">Where can I watch Corey?</h2>
-            <p>Join <SiteLink className="text-gold-bright underline" href="/videos">Sunday Night Slots</SiteLink> at 9 PM Central on <SiteLink className="text-gold-bright underline" href={LINKS.twitch}>Twitch</SiteLink>, <SiteLink className="text-gold-bright underline" href={LINKS.youtubeLive}>YouTube</SiteLink> or <SiteLink className="text-gold-bright underline" href={LINKS.x}>X</SiteLink>. To hear what happened after the cameras stopped rolling, start with the Vegas episode of <SiteLink className="text-gold-bright underline" href="/podcast">3 Guys 1 Broad</SiteLink>.</p>
+            <p>Join <SiteLink className="text-gold-bright underline" href="/videos">Sunday Night Slots</SiteLink> at 9 PM Central on <SiteLink className="text-gold-bright underline" href={LINKS.youtubeLive}>YouTube</SiteLink>, <SiteLink className="text-gold-bright underline" href={LINKS.twitch}>Twitch</SiteLink> or <SiteLink className="text-gold-bright underline" href={LINKS.x}>X</SiteLink>. To hear what happened after the cameras stopped rolling, start with the Vegas episode of <SiteLink className="text-gold-bright underline" href="/podcast">3 Guys 1 Broad</SiteLink>.</p>
           </section>
           <section>
             <h2 className="mb-2 font-display text-3xl text-white">How can I support the show?</h2>

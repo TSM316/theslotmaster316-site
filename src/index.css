@@ -122,6 +122,46 @@ body {
   pointer-events: none;
 }
 
+/* Mobile source order keeps a single player, followed by the catalog.
+   Use the same 80rem container and gutters as the other home sections. */
+.home-lineup {
+  --side: 1rem;
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr) var(--side);
+  reading-flow: grid-rows;
+}
+
+.home-lineup > * {
+  min-width: 0;
+  grid-column: 2 / -2;
+}
+
+.home-lineup > #new-drop {
+  grid-column: 1 / -1;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 40rem) {
+  .home-lineup {
+    --side: max(1.5rem, (100% - 77rem) / 2);
+  }
+}
+
+@media (min-width: 48rem) {
+  .home-lineup > #new-drop {
+    order: -1;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .home-lineup {
+    grid-template-columns: var(--side) minmax(0, 1.4fr) 1.5rem minmax(0, 0.8fr) var(--side);
+  }
+  .home-lineup > #featured-replay { grid-column: 2; }
+  .home-lineup > #schedule { grid-column: 4; }
+}
+
 .product-zoom img {
   transition: transform 420ms ease;
 }

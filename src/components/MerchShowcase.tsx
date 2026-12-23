@@ -3,6 +3,7 @@ import { Check, ExternalLink, LoaderCircle } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { LINKS } from '../config'
 import { PRODUCTS, type Product, type ProductCategory } from '../data/products'
+import { teeSizes, variantLink } from '../data/teeOptions'
 import { SHIRT_PHOTOS } from '../data/shirtPhotos'
 
 type FilterId = 'all' | 'new-drop' | 'classic'
@@ -56,10 +57,14 @@ function ShirtPreview({ product, color }: { product: Product; color: string }) {
 
 function ProductCard({ product }: { product: Product }) {
   const [selected, setSelected] = useState<string | null>(null)
+  const [size, setSize] = useState('')
+  const sizes = teeSizes(product.href, selected)
+  const variant = sizes?.[size]
+  const price = variant ? '$' + (variant.cents / 100).toFixed(2) : product.price
   const classic = product.category === 'classic'
   const width = classic ? 1200 : 1024
   const base = product.image?.replace(/\.webp$/, '')
-  const sizes = classic
+  const imageSizes = classic
     ? '(min-width: 1280px) 604px, (min-width: 768px) calc(50vw - 36px), 100vw'
     : '(min-width: 1280px) 394px, (min-width: 640px) calc(50vw - 36px), 100vw'
 
@@ -76,7 +81,7 @@ function ProductCard({ product }: { product: Product }) {
           <img
             src={product.image}
             srcSet={`${base}-400.webp 400w, ${base}-800.webp 800w, ${product.image} ${width}w`}
-            sizes={sizes}
+            sizes={imageSizes}
             width={width}
             height={classic ? 1600 : 1024}
             loading="lazy"
@@ -98,13 +103,17 @@ function ProductCard({ product }: { product: Product }) {
       <div className="flex flex-1 flex-col gap-4 p-5">
         <div>
           <h3 id={`product-${product.id}`} className="text-lg font-semibold text-white">{product.name}</h3>
-          <p className="mt-1 font-display text-3xl text-gold-bright">{product.price}</p>
+          <p className="mt-1 font-display text-3xl text-gold-bright">{price}</p>
         </div>
         {product.colors.length > 0 ? (
           <div className="space-y-2">
             <div data-preview-hint="" data-nosnippet="" aria-live="polite" aria-atomic="true" className="text-sm text-white/80">
-              {selected ? (
-                <>Choose <strong className="text-gold-bright">{selected}</strong> again on Fourthwall.</>
+              {variant ? (
+                <><strong className="text-gold-bright">{selected} · {size}</strong> selected. Confirm both on Fourthwall.</>
+              ) : sizes ? (
+                <>Choose a size to open <strong className="text-gold-bright">{selected}</strong> on Fourthwall.</>
+              ) : selected ? (
+                <>Preview only. Select <strong className="text-gold-bright">{selected}</strong> again on Fourthwall.</>
               ) : 'Select a color to preview this tee.'}
             </div>
             <ul aria-label="Available colors" className="flex flex-wrap items-center gap-2">
@@ -116,7 +125,10 @@ function ProductCard({ product }: { product: Product }) {
                       type="button"
                       data-shirt-color={color.name}
                       aria-pressed={active}
-                      onClick={() => setSelected(active ? null : color.name)}
+                      onClick={() => {
+                        setSelected(active ? null : color.name)
+                        if (active || !teeSizes(product.href, color.name)?.[size]) setSize('')
+                      }}
                       className={`flex min-h-11 items-center gap-1.5 rounded-full border px-2 text-xs font-medium transition-colors ${
                         active
                           ? 'border-gold bg-gold/15 text-gold-bright'
@@ -142,14 +154,39 @@ function ProductCard({ product }: { product: Product }) {
         ) : (
           <p className="text-xs uppercase tracking-[0.16em] text-white/50">Official classic</p>
         )}
-        <SiteLink
-          href={product.href}
-          className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-4 py-2.5 text-sm font-semibold text-obsidian transition hover:bg-gold-bright"
-        >
-          {product.colors.length > 1 ? 'Choose color and size' : 'Shop on Fourthwall'}
-          <span className="sr-only"> for {product.name}</span>
-          <ExternalLink size={15} aria-hidden="true" />
-        </SiteLink>
+        <div className="mt-auto space-y-3">
+          {sizes && (
+            <label className="flex min-h-11 items-center gap-3 text-sm font-semibold">
+              Size
+              <select
+                aria-label={`Size for ${product.name} in ${selected}`}
+                className="min-h-11 min-w-0 flex-1 cursor-pointer rounded-lg border border-gold/50 bg-obsidian px-3 text-base text-white focus-visible:outline-2 focus-visible:outline-white"
+                value={size}
+                onChange={event => setSize(event.target.value)}
+              >
+                <option value="">Choose size</option>
+                {Object.keys(sizes).map(value => (
+                  <option key={value} value={value}>{value}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          {sizes && !variant ? (
+            <button type="button" disabled className="min-h-11 w-full rounded-full bg-white/10 px-3 text-sm font-semibold text-white/65">
+              Select a size to continue
+            </button>
+          ) : (
+            <SiteLink
+              href={variant ? variantLink(product.href, variant) : product.href}
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-gold px-4 py-2.5 text-center text-sm font-semibold text-obsidian transition hover:bg-gold-bright"
+            >
+              {variant ? `View ${selected} · ${size} on Fourthwall`
+                : product.colors.length > 1 ? 'Choose on Fourthwall' : 'Shop on Fourthwall'}
+              <span className="sr-only"> for {product.name}</span>
+              <ExternalLink size={15} aria-hidden="true" />
+            </SiteLink>
+          )}
+        </div>
       </div>
     </article>
   )
@@ -175,8 +212,8 @@ export function MerchShowcase() {
             <h2 className="mt-2 font-display text-5xl text-white sm:text-6xl">Official Slot Master 316 Merch</h2>
             <p className="mt-3 max-w-2xl text-white/70">
               Shop Casino Crew T-shirts and the Build Back Gooder sweatshirt. Every tee comes in
-              White, Grey, Black and True Navy. <span data-preview-hint="">Tap a color to preview it here. </span>
-              Choose your color and size on Fourthwall.
+              White, Grey, Black and True Navy. <span data-preview-hint="">Pick a color and size here to open that combination on Fourthwall. </span>
+              Check the final price and availability there.
             </p>
           </div>
           <div role="group" aria-label="Filter merchandise" className="flex flex-wrap gap-2">

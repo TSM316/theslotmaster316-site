@@ -19,9 +19,9 @@ export function CountdownTimer({ compact = false }: { compact?: boolean }) {
         </div>
         <p className="text-sm leading-6 text-white/80">
           Check the stream on{' '}
-          <SiteLink href={LINKS.twitch} className="font-semibold text-gold-bright underline underline-offset-4">Twitch</SiteLink>
-          {' or '}
           <SiteLink href={LINKS.youtubeLive} className="font-semibold text-gold-bright underline underline-offset-4">YouTube</SiteLink>
+          {' or '}
+          <SiteLink href={LINKS.twitch} className="font-semibold text-gold-bright underline underline-offset-4">Twitch</SiteLink>
         </p>
       </div>
     )

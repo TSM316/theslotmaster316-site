@@ -1,0 +1,1006 @@
+{
+  "thumbdocking-t-shirt": {
+    "White": {
+      "S": {
+        "id": "f5cd7006-cb93-40bd-92df-5ce30738336a",
+        "cents": 2800
+      },
+      "M": {
+        "id": "7f5dcfdd-fce7-4768-801c-7c24d538dfe1",
+        "cents": 2800
+      },
+      "L": {
+        "id": "7eb56a70-6bdd-47e4-9abd-63b0663b227e",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "7c81894e-3f32-4e5c-b69a-d16e332fa690",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "d2461953-58f8-4c4d-9eb4-f0a3e4e83fd3",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "435df1c3-2755-43c9-917a-6b6ef87200e1",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "89cb43e4-0714-4787-8fba-eb6054daa0c0",
+        "cents": 3400
+      }
+    },
+    "Grey": {
+      "S": {
+        "id": "23085404-36d7-42b9-93d7-d1a12feaeec0",
+        "cents": 2800
+      },
+      "M": {
+        "id": "9b677a9a-29b1-4df1-bd4a-f48944e303b0",
+        "cents": 2800
+      },
+      "L": {
+        "id": "54fb83af-3ecf-49d4-9a20-6831783814c6",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "07963976-adde-49ee-987b-3ad5e855b38c",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "eb3bf166-3c64-48a0-8877-90eb8c0eb1fc",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "e693aa89-64df-476e-8fb5-3dd7923541e3",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "6d80d4c2-1308-45e5-9e52-9fbfd67010fb",
+        "cents": 3400
+      }
+    },
+    "Black": {
+      "S": {
+        "id": "db170774-a68a-47d0-8300-e617955663cb",
+        "cents": 2800
+      },
+      "M": {
+        "id": "709c496d-e45c-4125-b847-27fe1b9778a8",
+        "cents": 2800
+      },
+      "L": {
+        "id": "72e1537a-0395-4f3f-88d9-a7d3f27a7580",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "723af216-8889-4125-aba0-b25f6f96b9db",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "f6f518d7-1d93-4031-b97c-b89c8f185723",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "ec26a402-4492-4199-b9b1-2dfe232b52db",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "e78d0e7c-b972-4f11-b0be-f794d8ea65d9",
+        "cents": 3400
+      }
+    },
+    "True Navy": {
+      "S": {
+        "id": "841e9d6f-e512-415a-9c44-9d6cc3199094",
+        "cents": 2800
+      },
+      "M": {
+        "id": "2d55727d-8ee1-4781-80e3-1ec84ac57f4e",
+        "cents": 2800
+      },
+      "L": {
+        "id": "72ecf4de-0f1c-4238-a1b3-aab118982f2e",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "44018c4c-8a2f-4b93-93a1-224013ad7cbd",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "25a052ec-2128-46c9-adf0-a3c5affedfdf",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "011adb50-ad76-423d-9643-323430d84bc2",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "28c6ae7a-c369-4f1f-924d-034794bb46af",
+        "cents": 3400
+      }
+    },
+    "Pepper": {
+      "S": {
+        "id": "3dd6ccaf-a600-4912-a189-593910b26522",
+        "cents": 2800
+      },
+      "M": {
+        "id": "6e6506d5-ddfd-4f3b-9d1a-4ddd42f2587d",
+        "cents": 2800
+      },
+      "L": {
+        "id": "d9f503c5-1842-4013-8751-72dc46ee60f8",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "930aca0a-9a30-4451-a5ea-637542b56827",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "350398c9-79c7-4660-b44e-7395b655cea5",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "667c4c0e-b0fa-4211-b045-e848c78826f4",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "aa8568ff-85ea-41e3-b1a3-98730a49384d",
+        "cents": 3400
+      }
+    }
+  },
+  "go-on-git-t-shirt": {
+    "White": {
+      "S": {
+        "id": "8248016a-e0ec-4821-8f4f-d93f41d17f66",
+        "cents": 2800
+      },
+      "M": {
+        "id": "098904dc-290c-46d5-b6b6-a24a22d5bbdf",
+        "cents": 2800
+      },
+      "L": {
+        "id": "417dc005-3979-4e58-a603-dfe119f328d1",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "5982e7fc-0003-48c0-bac4-3c3144823e3b",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "1ebaa61b-4936-4fd2-b560-aef032e9f19a",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "afceef99-912e-4fa3-9ab3-6affc20e7c25",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "47346135-aca8-47f1-93dd-f5efa1f6bbbb",
+        "cents": 3400
+      }
+    },
+    "Grey": {
+      "S": {
+        "id": "a3260896-cefe-477f-97d2-7237acde56a7",
+        "cents": 2800
+      },
+      "M": {
+        "id": "7c8155c6-ca15-4895-b1fd-2f7cef697088",
+        "cents": 2800
+      },
+      "L": {
+        "id": "26969ee9-178c-4c5d-b833-eb1ec2ff998e",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "345ce19c-f95a-4b2e-94d4-729c150dcc7c",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "9358cfc6-00b5-4b13-aa86-a85272c279bb",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "69a3890f-fe09-4a26-b67f-d904596d30f5",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "ab9eab91-2935-4f9a-aa22-c2876b8858b2",
+        "cents": 3400
+      }
+    },
+    "Black": {
+      "S": {
+        "id": "66fde1a8-673d-4447-a927-fd0ed5f7cff5",
+        "cents": 2800
+      },
+      "M": {
+        "id": "13ea4315-5e98-416a-9c60-67ed9f936fb7",
+        "cents": 2800
+      },
+      "L": {
+        "id": "382ce3d1-9b28-49de-b101-855df0fad62c",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "b2206821-6b8f-4247-aba3-03c561507f96",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "3e626064-b5c7-40a2-8302-20982708e731",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "dc3cce0b-dead-4fc6-a016-4a5116607247",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "932fb5eb-f633-4cbc-a266-896b00914ea8",
+        "cents": 3400
+      }
+    },
+    "True Navy": {
+      "S": {
+        "id": "32363246-bac2-473d-861a-7fa51a730733",
+        "cents": 2800
+      },
+      "M": {
+        "id": "0fea06eb-b923-4994-aab7-eb37f9089d13",
+        "cents": 2800
+      },
+      "L": {
+        "id": "580a190a-0f7b-41e0-b482-f8d4909828f7",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "7f95e841-e99c-4fdd-a9cd-95f1275d2c16",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "abcb9848-bef9-43ed-b828-c8d7753e8723",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "b3f043b2-5bfa-46c4-8ca8-17dc4fae851c",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "8bd9f11c-a8af-4273-9cf0-b79d11fedba8",
+        "cents": 3400
+      }
+    },
+    "Moss": {
+      "S": {
+        "id": "119bbebd-f1c3-4ca4-99b2-4b65a7d528c3",
+        "cents": 2800
+      },
+      "M": {
+        "id": "883f4534-0086-45dd-b21f-24f1893a514a",
+        "cents": 2800
+      },
+      "L": {
+        "id": "542a3877-3173-4938-886c-9575ac35d031",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "1a0baaa0-a755-4a6b-9bd4-d8fda0e9c728",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "e82685f1-c5c3-40ff-b532-26ce49849e7a",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "3483105f-ae1b-4365-bc5a-fba713d9e0b4",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "143a1195-1905-44eb-972f-ad5931e6ad70",
+        "cents": 3400
+      }
+    }
+  },
+  "straight-to-comma-town-t-shirt": {
+    "White": {
+      "S": {
+        "id": "2cf737ea-3683-4759-8559-9593b13bcaad",
+        "cents": 2800
+      },
+      "M": {
+        "id": "1548520e-c0bc-4376-84dd-7ba63a0af603",
+        "cents": 2800
+      },
+      "L": {
+        "id": "f05f3b1b-53bb-4b6d-9fcd-b5f3f73475d2",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "c1558eed-361e-44a3-9908-c9fd93017480",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "3ae25164-fcc3-4390-8128-38c25fe81ab1",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "8bf930ab-8921-4804-9fd6-97f5cc1a3d10",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "69863c7b-17cb-4b32-9f38-3da6d9840351",
+        "cents": 3400
+      }
+    },
+    "Grey": {
+      "S": {
+        "id": "7ba7d8f2-30ac-4779-bb05-8128fe902d2d",
+        "cents": 2800
+      },
+      "M": {
+        "id": "c68f609e-7646-4bee-8abc-308715c06e7b",
+        "cents": 2800
+      },
+      "L": {
+        "id": "238c29de-3849-43ec-969d-01efc5d6b50b",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "4be82799-4a91-4491-8aa3-94084c652937",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "7a0c327c-3c4c-4f8b-a9ca-d35d0cf9a73d",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "46267eab-447d-4f37-bb0d-6383ac5a865f",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "4b462941-dc5d-43f3-a067-36caf00aa9ed",
+        "cents": 3400
+      }
+    },
+    "Black": {
+      "S": {
+        "id": "ac4b9b7c-2a22-4584-b94c-ba3ae9aaedc3",
+        "cents": 2800
+      },
+      "M": {
+        "id": "f0c7fd1d-17ab-429e-b457-9af35635f9e2",
+        "cents": 2800
+      },
+      "L": {
+        "id": "7eb20382-b960-42ee-9d31-f56c03275da8",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "7fa8a974-bec6-449f-973e-d5de74609b7d",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "9f9ba6eb-c34a-4c79-a4e1-f188d3a165fb",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "a727ffb3-4427-4b81-b39a-719f52186112",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "65d21089-74bc-4ae6-a261-7d177f8e9b6d",
+        "cents": 3400
+      }
+    },
+    "True Navy": {
+      "S": {
+        "id": "6fce6b5e-276b-43ab-9e47-72a75c3c3059",
+        "cents": 2800
+      },
+      "M": {
+        "id": "79b083b8-dd10-453b-acd9-5ef70041bf15",
+        "cents": 2800
+      },
+      "L": {
+        "id": "c2062651-09ca-43a3-bed6-9a9fb0a332c9",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "9cae26f5-e6eb-4273-854e-47357983f326",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "cdf08a59-ed9e-49ad-bf8a-7b1dde412ed8",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "e60a90d8-8afc-4b80-a6f4-9e6e9a1bd133",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "88c4dcae-d38e-4bae-8607-0670edbfd460",
+        "cents": 3400
+      }
+    },
+    "Pepper": {
+      "S": {
+        "id": "94a03c43-fc73-41ab-8d00-4c7d47ff310a",
+        "cents": 2800
+      },
+      "M": {
+        "id": "9bda868b-9e76-463a-9232-f2da64523631",
+        "cents": 2800
+      },
+      "L": {
+        "id": "a67a186f-5664-4064-a9ac-b30f0af2b5cc",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "699b1646-8e98-4c0c-a400-411f1e3d6ab5",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "4eef1425-55f5-4ee0-8c69-4600632d2d6d",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "4bebaa77-258c-46d4-b884-23abff3e2321",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "11877b06-8d11-40ca-bc3d-d4665ccb9a48",
+        "cents": 3400
+      }
+    }
+  },
+  "worlds-goodest-slot-player-t-shirt": {
+    "White": {
+      "S": {
+        "id": "91ba3170-2ac0-41bf-b3f9-0efda66c1d93",
+        "cents": 2800
+      },
+      "M": {
+        "id": "a2b0ac32-b378-4394-bcde-ba6021befcdf",
+        "cents": 2800
+      },
+      "L": {
+        "id": "1d113607-6ae7-4fb2-ba41-89f404b27bfb",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "ead8d71d-f40d-4949-a3ba-cb7214219354",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "07c252a4-0b6a-4ee9-98b9-0b99c0dc6fb8",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "d72c081b-8424-4b33-9a01-87e26f219bd8",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "3b953a1c-dfe4-4a01-98d8-f467e52d8234",
+        "cents": 3400
+      }
+    },
+    "Grey": {
+      "S": {
+        "id": "a4ec99ef-bceb-40c2-a912-b8337e6b1174",
+        "cents": 2800
+      },
+      "M": {
+        "id": "b1f18e67-a2fe-4b5f-a8e9-4f45bc55c0d6",
+        "cents": 2800
+      },
+      "L": {
+        "id": "170f3632-a83e-4a6b-a3b4-d4c885532ab8",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "cd080d25-b43e-4757-9069-292c35ca56f6",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "273e73c1-184b-4a48-a4ce-a80f0a0b361a",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "e7e41d82-24a7-42d0-9bbd-b84ef9538d2f",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "336dfd18-ccd7-4664-bcad-05080fe34d16",
+        "cents": 3400
+      }
+    },
+    "Black": {
+      "S": {
+        "id": "cb16f9c6-a21d-43e8-b74e-938d4f58a4b8",
+        "cents": 2800
+      },
+      "M": {
+        "id": "d29c5f86-270a-4c8b-bec4-f6db16a6d52c",
+        "cents": 2800
+      },
+      "L": {
+        "id": "3192cf07-0e8c-465c-8800-a3dc91a99d4a",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "cdea3bca-579b-46f3-861f-c44afe476c29",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "cf619209-476c-48b4-8ff1-32dc08a4bf2b",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "30bca9ac-0647-4870-ad3b-783d417cb8f1",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "113d5037-1f77-4c7c-ac64-8098d0afd323",
+        "cents": 3400
+      }
+    },
+    "True Navy": {
+      "S": {
+        "id": "c5cf6da4-87bf-4397-b544-8a0738dfa89a",
+        "cents": 2800
+      },
+      "M": {
+        "id": "78c811d4-38f0-4b02-b54f-e0fa7a357c9a",
+        "cents": 2800
+      },
+      "L": {
+        "id": "d3f8bf52-4a9a-402a-8986-5d40e2fb65a6",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "3c3014c2-489b-4c9f-82e6-b5968b44114d",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "eba8463c-ae46-4043-829d-9b17673e14ec",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "9db7aaf1-cd14-4f82-ad29-1bce27d05d86",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "7f20243f-fd11-4f18-a205-4e7669d04e38",
+        "cents": 3400
+      }
+    }
+  },
+  "ten-spins-t-shirt": {
+    "White": {
+      "S": {
+        "id": "417bf106-91a2-441c-9072-13cdf692049d",
+        "cents": 2800
+      },
+      "M": {
+        "id": "aafe43a1-5337-4b64-bfe7-3f5c451cc42b",
+        "cents": 2800
+      },
+      "L": {
+        "id": "ad49c0be-78bb-4c5e-a438-03517e82a86e",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "3c1995d1-4f4c-48ac-a027-4446e7443ad2",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "9439e27d-0ac2-464c-b201-d6e67e2cbf03",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "e04243ec-3ff5-44fc-9f0c-22309937e2bb",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "88e8734d-f6ab-4262-bbf3-d788d5621bfc",
+        "cents": 3400
+      }
+    },
+    "Grey": {
+      "S": {
+        "id": "788372fa-2bbc-4fc0-93a0-a8ef7d7b8784",
+        "cents": 2800
+      },
+      "M": {
+        "id": "68e7b25e-6365-478f-961d-032fe88e68f5",
+        "cents": 2800
+      },
+      "L": {
+        "id": "244664f1-4c13-44be-a1d0-99df58a9f6d5",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "36f25d0f-6ad1-4b0a-b872-48f9fb008f04",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "e1c1a6f8-3abc-4eb8-9485-aeaeabc92454",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "082180af-4521-4d9e-b703-ab1dbdeaf9e3",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "9897c8b9-ecf7-4b5f-9849-d6da99293aa2",
+        "cents": 3400
+      }
+    },
+    "Black": {
+      "S": {
+        "id": "0b33877e-19f2-4c37-be51-3ee3a6cba8a5",
+        "cents": 2800
+      },
+      "M": {
+        "id": "b6fc8568-eb3d-46ef-8220-5d101e2ba517",
+        "cents": 2800
+      },
+      "L": {
+        "id": "50cf7aa4-1747-48ae-8e29-05cb1c6e0929",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "a5895ffd-d378-4f98-baef-ac1972b8c418",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "4c723fcb-2090-425a-8a19-dfaa53cf5405",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "8013be28-8f20-4811-b820-15a9c6af68d6",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "a1a0d0d6-bf87-4d12-83c2-aade22a5b95b",
+        "cents": 3400
+      }
+    },
+    "True Navy": {
+      "S": {
+        "id": "5b2ebc50-cb23-47c4-b15d-1dbb03424da4",
+        "cents": 2800
+      },
+      "M": {
+        "id": "a9bfb1cc-4c72-4644-bc33-5c5fa3395cab",
+        "cents": 2800
+      },
+      "L": {
+        "id": "3a279c71-355e-484a-a8fc-d694844bb6b2",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "f4add67f-d05c-4c4f-b0ea-c9ca1ff75949",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "0f45cb9e-f4f1-4a35-8576-63cf2a82a118",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "4aacae0c-07d1-4107-bf66-e61abdeb3dea",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "6e8c6616-0cfc-4c8e-a0a5-a31af881a67d",
+        "cents": 3400
+      }
+    },
+    "Pepper": {
+      "S": {
+        "id": "05b2a46b-c9f1-4a43-b12b-7a1c1440d73d",
+        "cents": 2800
+      },
+      "M": {
+        "id": "d4425263-da75-4f01-928e-b77a647982fd",
+        "cents": 2800
+      },
+      "L": {
+        "id": "36203163-5861-4232-9b3c-0945181900d8",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "e2b961d1-7f3a-4f35-abe8-375af7fe1ce1",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "9b79c26a-941a-4a1c-9716-c3cbb82fc333",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "6fb07d9f-d33a-4599-898a-0b00ae9197fd",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "6f0ddf38-03bf-4003-9919-34062b9ec55a",
+        "cents": 3400
+      }
+    }
+  },
+  "the-slot-master-316-casino-crew-t-shirt": {
+    "White": {
+      "S": {
+        "id": "fe89a033-504c-418b-876d-63bc1ee1b861",
+        "cents": 2800
+      },
+      "M": {
+        "id": "c078c9b4-6a11-478e-a0fc-9dee7fca2c8c",
+        "cents": 2800
+      },
+      "L": {
+        "id": "21c540ff-23c9-45c8-a0dd-97b4f5fb8542",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "10865875-2584-4d9d-bd1e-60c70a53b024",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "39a9f067-35d7-42c8-bc90-15a5460be35c",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "b7006b44-5dae-4b0b-a851-23d4912db75e",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "55931c07-bd11-458c-bcd2-b9d4199fee9b",
+        "cents": 3400
+      }
+    },
+    "Grey": {
+      "S": {
+        "id": "d535ae2c-7714-44a7-a671-ca16cbf61ec0",
+        "cents": 2800
+      },
+      "M": {
+        "id": "6bff1ca0-0c4b-401b-9cd7-df6d0ed82357",
+        "cents": 2800
+      },
+      "L": {
+        "id": "53d3e27a-fcd1-448c-b834-01b0d28e1cae",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "cfc1e68b-ebbe-452e-907b-b0787ce876ab",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "41cf56a2-0d21-4204-9d40-7375a867efda",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "04d7ad7c-7a33-42ee-9970-e40c1e761069",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "3dc6e799-9a1d-4e2a-86f5-8a27c9cf264a",
+        "cents": 3400
+      }
+    },
+    "Black": {
+      "S": {
+        "id": "7e4074a3-c50c-4e24-aef5-863f212777fb",
+        "cents": 2800
+      },
+      "M": {
+        "id": "18fd814e-de9d-498c-b004-8fcf303e94dd",
+        "cents": 2800
+      },
+      "L": {
+        "id": "4768d3cd-6598-4c84-b9e6-2ea31dcbff07",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "56b3990b-3c9c-4496-94d9-c81065e026a6",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "33836558-e6ee-42ab-a6eb-984d3213ed0f",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "336d80ed-b279-4d83-a6a4-005f1628684d",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "0ea35c18-fb2b-4be8-9e11-8575fdfe332d",
+        "cents": 3400
+      }
+    },
+    "True Navy": {
+      "S": {
+        "id": "6f8ea28f-ba0f-4f19-90b4-2c9ed3fb3396",
+        "cents": 2800
+      },
+      "M": {
+        "id": "e9ae951e-00a5-41e3-ae99-e8c333255194",
+        "cents": 2800
+      },
+      "L": {
+        "id": "3f20b71c-8d35-4134-ac64-62803e129b58",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "db1f1009-bbd8-4dee-94eb-e1b987c01e23",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "b740f0d3-5ca6-428c-a4e0-ad7e7b839267",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "01ea4f7f-b167-401b-93d5-1af661fa7da3",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "c1b02ec6-521f-432f-8d48-288f8cfa109a",
+        "cents": 3400
+      }
+    },
+    "Pepper": {
+      "S": {
+        "id": "29cd11da-571c-4e25-b610-c526545ee049",
+        "cents": 2800
+      },
+      "M": {
+        "id": "7d7142f3-e2be-488a-9f5e-23b045738501",
+        "cents": 2800
+      },
+      "L": {
+        "id": "c2e75226-be60-4c02-8769-ae9a2c5b3472",
+        "cents": 2800
+      },
+      "XL": {
+        "id": "c2eb7eda-f83f-460c-a564-88a9643f0df7",
+        "cents": 2800
+      },
+      "2XL": {
+        "id": "50d513d9-e16b-439c-9b2f-3012218fd2c3",
+        "cents": 3000
+      },
+      "3XL": {
+        "id": "326f4ac9-9a78-435f-9305-981b6573be06",
+        "cents": 3200
+      },
+      "4XL": {
+        "id": "b5f74c90-a300-4de7-b8a6-6fe995dffd27",
+        "cents": 3400
+      }
+    }
+  },
+  "build-back-gooder": {
+    "White": {
+      "S": {
+        "id": "1670c7ce-71df-4626-afc8-d8ac2869f2e6",
+        "cents": 2600
+      },
+      "M": {
+        "id": "18849ea9-78bf-41fb-9adf-31295fcbb740",
+        "cents": 2600
+      },
+      "L": {
+        "id": "b2b2d8db-46a4-4b04-80c4-5733b6182f7b",
+        "cents": 2600
+      },
+      "XL": {
+        "id": "879ac60d-19c1-43ca-aeca-67b40a6a7d4d",
+        "cents": 2600
+      },
+      "2XL": {
+        "id": "42119e64-f6c9-42c8-a4af-35b6cee93b87",
+        "cents": 2800
+      },
+      "3XL": {
+        "id": "1f71f7ba-63cb-4f42-b7c6-f39749b887da",
+        "cents": 3000
+      },
+      "4XL": {
+        "id": "1f82394d-1781-4c30-9c29-0c0e4526af4d",
+        "cents": 3200
+      }
+    },
+    "Grey": {
+      "S": {
+        "id": "bae3762f-2c0a-4dfb-bd1f-1d9fc5a44739",
+        "cents": 2600
+      },
+      "M": {
+        "id": "91fb8419-f1df-42e4-8458-b6f42f962cb7",
+        "cents": 2600
+      },
+      "L": {
+        "id": "07424de3-dca9-41f5-b42b-b87ae7cce2b6",
+        "cents": 2600
+      },
+      "XL": {
+        "id": "0bfd9938-a11b-4f59-899b-ec5f75404c0f",
+        "cents": 2600
+      },
+      "2XL": {
+        "id": "54560c81-1b66-4849-a0b4-c05da56421f0",
+        "cents": 2800
+      },
+      "3XL": {
+        "id": "a72fc44b-526e-4326-91fa-68f19529e9b6",
+        "cents": 3000
+      },
+      "4XL": {
+        "id": "755b8b75-6f2c-4827-94fd-bfb47a72aefe",
+        "cents": 3200
+      }
+    },
+    "Black": {
+      "S": {
+        "id": "ce18580e-93a6-4a19-ae7a-38a3b233fec1",
+        "cents": 2600
+      },
+      "M": {
+        "id": "c61d7e0b-cbdb-4784-807b-b79f884ee17e",
+        "cents": 2600
+      },
+      "L": {
+        "id": "f39b8f3b-eda6-4f67-a896-365af3e79dcd",
+        "cents": 2600
+      },
+      "XL": {
+        "id": "bcfb744d-6212-435d-8943-92abb110b714",
+        "cents": 2600
+      },
+      "2XL": {
+        "id": "1c4b7364-54f1-45a9-b4e7-82f2e799c75c",
+        "cents": 2800
+      },
+      "3XL": {
+        "id": "5ec61f60-bdc2-4f88-b3a3-1865df957d72",
+        "cents": 3000
+      },
+      "4XL": {
+        "id": "1fca5077-c698-42d9-8e55-05c00ff1e57e",
+        "cents": 3200
+      }
+    },
+    "True Navy": {
+      "S": {
+        "id": "ef324191-6788-4e0e-b4a0-ace6a9bf5ce6",
+        "cents": 2600
+      },
+      "M": {
+        "id": "08625a83-34cb-4426-9687-83ebf9bb1329",
+        "cents": 2600
+      },
+      "L": {
+        "id": "443bf46a-8b2d-44a0-b56f-ea0e988e0fd6",
+        "cents": 2600
+      },
+      "XL": {
+        "id": "d64477f0-dedd-4ad4-9af5-995bdecdec10",
+        "cents": 2600
+      },
+      "2XL": {
+        "id": "7f8e680e-1074-43b7-a1f4-f1a152857956",
+        "cents": 2800
+      },
+      "3XL": {
+        "id": "dd867634-b6a0-4200-85f9-904e7d5e8300",
+        "cents": 3000
+      },
+      "4XL": {
+        "id": "2091d1fe-0805-4190-a5e0-177d61645e7f",
+        "cents": 3200
+      }
+    }
+  }
+}

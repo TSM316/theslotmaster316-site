@@ -7,7 +7,7 @@ import { Hero } from './components/Hero'
 import { MerchShowcase } from './components/MerchShowcase'
 import { UpcomingStrip } from './components/UpcomingStrip'
 import { NewsDrop } from './components/NewsDrop'
-import { WatchLive } from './components/WatchLive'
+import { LatestVideos, Schedule, WatchLive } from './components/WatchLive'
 import { Guide } from './components/Guide'
 import type { PagePath } from './pages'
 
@@ -33,8 +33,12 @@ export default function App({ path = '/' }: { path?: PagePath }) {
           <>
             <Hero />
             <UpcomingStrip />
-            <MerchShowcase />
-            <WatchLive />
+            <div className="home-lineup bg-panel">
+              <WatchLive />
+              <MerchShowcase />
+              <Schedule />
+              <LatestVideos />
+            </div>
             <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16">
               <NewsDrop />
             </div>

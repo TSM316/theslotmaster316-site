@@ -28,18 +28,18 @@ export function Hero() {
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <SiteLink
-              href={LINKS.twitch}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#6441a5] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#754bcc]"
-            >
-              <Play size={16} fill="currentColor" aria-hidden="true" />
-              Watch on Twitch
-            </SiteLink>
-            <SiteLink
               href={LINKS.youtubeLive}
               className="inline-flex items-center justify-center gap-2 rounded-full border border-gold/50 px-5 py-3 text-sm font-semibold text-gold-bright transition hover:border-gold hover:bg-gold/10"
             >
               <Play size={16} aria-hidden="true" />
               Watch on YouTube
+            </SiteLink>
+            <SiteLink
+              href={LINKS.twitch}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#6441a5] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#754bcc]"
+            >
+              <Play size={16} fill="currentColor" aria-hidden="true" />
+              Watch on Twitch
             </SiteLink>
             <SiteLink
               href="#new-drop"
