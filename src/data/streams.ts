@@ -6,6 +6,11 @@ export type StreamVideo = {
 
 export const RECENT_STREAMS: StreamVideo[] = [
   {
+    "id": "DcXIsh_gpQU",
+    "title": "Dragon Cash Free Games Bonus - Full Screen of Wilds and a $85.50 Final Spin",
+    "published": "Dec 24, 2026"
+  },
+  {
     "id": "SBLpY3RdrcI",
     "title": "$780 Dragon Cash Bonus and a $617.73 Lightning Link Major Jackpot",
     "published": "Dec 23, 2026"
@@ -18,11 +23,6 @@ export const RECENT_STREAMS: StreamVideo[] = [
   {
     "id": "Q5RLfijEykE",
     "title": "22 Day Live: The Hunt For The MAJOR JACKPOT Continues!",
-    "published": "Dec 22, 2026"
-  },
-  {
-    "id": "-d0HHvbXNfA",
-    "title": "Games I Don't Normally Play: Coin Catch Locking Frames Ran Me Up to $714",
     "published": "Dec 22, 2026"
   }
 ]
