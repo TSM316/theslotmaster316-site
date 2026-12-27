@@ -6,6 +6,11 @@ export type StreamVideo = {
 
 export const RECENT_STREAMS: StreamVideo[] = [
   {
+    "id": "WEHMT1Sc9hE",
+    "title": "LIVE from Las Vegas: Sunday Night Slots at 9 PM PT | Slot Machine Bonus Hunt",
+    "published": "Dec 27, 2026"
+  },
+  {
     "id": "IW6B374nVUg",
     "title": "Ten Spins at $10 Each on the $1 Cash Machine Slot - Did We Win Anything?",
     "published": "Dec 26, 2026"
@@ -19,10 +24,5 @@ export const RECENT_STREAMS: StreamVideo[] = [
     "id": "NN1p7IqhYmI",
     "title": "$5 Bet Dragon Cash Free Games Bonus - Did It Pay? Golden Century Slot",
     "published": "Dec 25, 2026"
-  },
-  {
-    "id": "DcXIsh_gpQU",
-    "title": "Dragon Cash Free Games Bonus - Full Screen of Wilds and a $85.50 Final Spin",
-    "published": "Dec 24, 2026"
   }
 ]
