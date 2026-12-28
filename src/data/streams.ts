@@ -6,8 +6,8 @@ export type StreamVideo = {
 
 export const RECENT_STREAMS: StreamVideo[] = [
   {
-    "id": "WEHMT1Sc9hE",
-    "title": "LIVE from Las Vegas: Sunday Night Slots at 9 PM PT | Slot Machine Bonus Hunt",
+    "id": "7GFKHyXnzNo",
+    "title": "Bad Bonus on Dragon Cash - $12.50 Bet Golden Century Free Games Gone Wrong",
     "published": "Dec 27, 2026"
   },
   {
