@@ -6,6 +6,11 @@ export type StreamVideo = {
 
 export const RECENT_STREAMS: StreamVideo[] = [
   {
+    "id": "Twsqoe4MIag",
+    "title": "$100 Into the $1 Cash Machine Slot - Ten Max Bet Spins and a Late 1-5-5 Hit",
+    "published": "Dec 28, 2026"
+  },
+  {
     "id": "7GFKHyXnzNo",
     "title": "Bad Bonus on Dragon Cash - $12.50 Bet Golden Century Free Games Gone Wrong",
     "published": "Dec 27, 2026"
@@ -18,11 +23,6 @@ export const RECENT_STREAMS: StreamVideo[] = [
   {
     "id": "ijAAxUINjIE",
     "title": "Back-to-Back Autumn Moon Slot Bonuses! $700 Hit + $500 Minor in High Limit",
-    "published": "Dec 25, 2026"
-  },
-  {
-    "id": "NN1p7IqhYmI",
-    "title": "$5 Bet Dragon Cash Free Games Bonus - Did It Pay? Golden Century Slot",
     "published": "Dec 25, 2026"
   }
 ]
