@@ -6,23 +6,23 @@ export type StreamVideo = {
 
 export const RECENT_STREAMS: StreamVideo[] = [
   {
+    "id": "ELhKU64C_BA",
+    "title": "$100 and 10 Slot Spins: A Whole Lot of Nothing",
+    "published": "Dec 30, 2026"
+  },
+  {
+    "id": "oTLuPms1Hsc",
+    "title": "Best of 2026: $5,278 Hand Pay, $3,527 Jackpot and Every Huge Slot Win",
+    "published": "Dec 30, 2026"
+  },
+  {
     "id": "gl_kuxMbt84",
-    "title": "Testing Continues on My Major Strategy!",
+    "title": "High Stakes Slots: I Win $735 Early, Then the Machine Goes Cold",
     "published": "Dec 29, 2026"
   },
   {
     "id": "w6j3y_FYCkw",
     "title": "Queen Chiu Slot Big Ball Moment on a $7.50 Bet",
     "published": "Dec 29, 2026"
-  },
-  {
-    "id": "WEHMT1Sc9hE",
-    "title": "Live from Vegas",
-    "published": "Dec 29, 2026"
-  },
-  {
-    "id": "Twsqoe4MIag",
-    "title": "$100 Into the $1 Cash Machine Slot - Ten Max Bet Spins and a Late 1-5-5 Hit",
-    "published": "Dec 28, 2026"
   }
 ]
