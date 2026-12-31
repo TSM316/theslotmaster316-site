@@ -1,6 +1,27 @@
 [
   {
     "category": "gambling",
+    "title": "Alberta iGaming Revenue Dips to CA$97 Million as Sports Betting Slides 43%",
+    "source": "Casino.org News",
+    "published": "2026-12-31T14:47:02Z",
+    "url": "https://www.casino.org/news/canadian-gaming-alberta-igaming-november-financials/"
+  },
+  {
+    "category": "jackpots",
+    "title": "IRS Raises Slot Machine Handpay Threshold to $2,100 for 2027",
+    "source": "Casino.org News",
+    "published": "2026-12-31T13:49:25Z",
+    "url": "https://www.casino.org/news/irs-raises-slot-machine-handpay-threshold-to-2100-for-2027/"
+  },
+  {
+    "category": "gambling",
+    "title": "Arizona Tribal Gaming Contributions Reach $46M in Q2 FY 2027",
+    "source": "Indian Gaming",
+    "published": "2026-12-31T11:01:00Z",
+    "url": "https://www.indiangaming.com/arizona-tribal-gaming-contributions-reach-46m-in-q2-fy-2027/"
+  },
+  {
+    "category": "gambling",
     "title": "Hawaii Governor Wants Gambling Question Put to Voters",
     "source": "Casino.org News",
     "published": "2026-12-30T20:15:02Z",
@@ -77,20 +98,6 @@
     "url": "https://www.casino.org/news/gambling-ed-joins-pennsylvania-school-curriculum/"
   },
   {
-    "category": "gambling",
-    "title": "Former Nevada Assembly Speaker Jason Frierson Named to Gaming Control Board",
-    "source": "Casino.org News",
-    "published": "2026-12-29T17:43:56Z",
-    "url": "https://www.casino.org/news/former-nevada-assembly-speaker-jason-frierson-named-to-gaming-control-board/"
-  },
-  {
-    "category": "gambling",
-    "title": "Casinos Face Wave of Bomb Threats, at Least Eight Reported Since October",
-    "source": "Casino.org News",
-    "published": "2026-12-29T16:27:02Z",
-    "url": "https://www.casino.org/news/casinos-face-wave-of-bomb-threats-at-least-eight-since-october/"
-  },
-  {
     "category": "jackpots",
     "title": "L.A. resident hits $1.2 million jackpot in under 13 minutes",
     "source": "CDC Gaming",
@@ -159,12 +166,5 @@
     "source": "Las Vegas Review-Journal",
     "published": "2026-12-04T17:47:51Z",
     "url": "https://www.reviewjournal.com/business/casinos-gaming/visitor-from-ireland-hits-1-09m-slot-jackpot-on-las-vegas-strip-3922919/"
-  },
-  {
-    "category": "jackpots",
-    "title": "$355K table game jackpot hits at Las Vegas Valley casino",
-    "source": "Las Vegas Review-Journal",
-    "published": "2026-12-01T21:40:28Z",
-    "url": "https://www.reviewjournal.com/business/casinos-gaming/355k-table-game-jackpot-hits-at-las-vegas-valley-casino-3921376/"
   }
 ]
