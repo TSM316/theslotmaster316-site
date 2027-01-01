@@ -6,6 +6,11 @@ export type StreamVideo = {
 
 export const RECENT_STREAMS: StreamVideo[] = [
   {
+    "id": "t03_kVkFMhU",
+    "title": "Phoenix Link Hold and Spin Bonus on $100 - Can We Hit the Major?",
+    "published": "Dec 31, 2026"
+  },
+  {
     "id": "ELhKU64C_BA",
     "title": "$100 and 10 Slot Spins: A Whole Lot of Nothing",
     "published": "Dec 30, 2026"
@@ -18,11 +23,6 @@ export const RECENT_STREAMS: StreamVideo[] = [
   {
     "id": "gl_kuxMbt84",
     "title": "High Stakes Slots: I Win $735 Early, Then the Machine Goes Cold",
-    "published": "Dec 29, 2026"
-  },
-  {
-    "id": "w6j3y_FYCkw",
-    "title": "Queen Chiu Slot Big Ball Moment on a $7.50 Bet",
     "published": "Dec 29, 2026"
   }
 ]
