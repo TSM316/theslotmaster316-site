@@ -6,6 +6,11 @@ export type StreamVideo = {
 
 export const RECENT_STREAMS: StreamVideo[] = [
   {
+    "id": "1ba1Vb2lxc0",
+    "title": "I thought this bonus was going to be HUGE\u2026 #casino #slots",
+    "published": "Jan 1, 2027"
+  },
+  {
     "id": "t03_kVkFMhU",
     "title": "Phoenix Link Hold and Spin Bonus on $100 - Can We Hit the Major?",
     "published": "Dec 31, 2026"
@@ -19,10 +24,5 @@ export const RECENT_STREAMS: StreamVideo[] = [
     "id": "oTLuPms1Hsc",
     "title": "Best of 2026: $5,278 Hand Pay, $3,527 Jackpot and Every Huge Slot Win",
     "published": "Dec 30, 2026"
-  },
-  {
-    "id": "gl_kuxMbt84",
-    "title": "High Stakes Slots: I Win $735 Early, Then the Machine Goes Cold",
-    "published": "Dec 29, 2026"
   }
 ]
